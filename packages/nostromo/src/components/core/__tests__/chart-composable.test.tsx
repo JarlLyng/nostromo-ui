@@ -57,19 +57,34 @@ class SizedResizeObserver implements ResizeObserver {
   disconnect() {}
 }
 
+/**
+ * Gives a size to the element ResponsiveContainer measures, and leaves every
+ * other element at jsdom's 0.
+ *
+ * A size on every HTMLElement also sizes the Legend. From recharts 3.11 the
+ * Legend measures itself with offsetWidth and offsetHeight when there is no
+ * layout, as in jsdom, so it took the whole 400px and left the plot area 0px
+ * tall: the stacked-bar test found no bars, while the same chart drew
+ * correctly in a browser.
+ */
+function sizedContainerOnly(value: number): PropertyDescriptor {
+  return {
+    configurable: true,
+    get(this: HTMLElement) {
+      return this.classList.contains("recharts-responsive-container")
+        ? value
+        : 0;
+    },
+  };
+}
+
 beforeAll(() => {
   vi.stubGlobal("ResizeObserver", SizedResizeObserver);
   for (const prop of ["offsetWidth", "clientWidth"]) {
-    Object.defineProperty(HTMLElement.prototype, prop, {
-      configurable: true,
-      value: 600,
-    });
+    Object.defineProperty(HTMLElement.prototype, prop, sizedContainerOnly(600));
   }
   for (const prop of ["offsetHeight", "clientHeight"]) {
-    Object.defineProperty(HTMLElement.prototype, prop, {
-      configurable: true,
-      value: 400,
-    });
+    Object.defineProperty(HTMLElement.prototype, prop, sizedContainerOnly(400));
   }
 });
 
