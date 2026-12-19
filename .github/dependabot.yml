@@ -27,6 +27,12 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
+    # A release has to be a week old before Dependabot offers it. Malicious
+    # versions of packages are usually caught and pulled within days, and this
+    # keeps them out of the PRs. Security updates are not held back by it: they
+    # open as soon as an alert has a fix.
+    cooldown:
+      default-days: 7
     # 5, not 3. This entry now carries the whole workspace on its own, where the
     # three npm entries it replaced had 3 + 2 + 2 between them. The groups below
     # keep minor and patch updates down to two PRs; the rest of the budget is for
@@ -129,6 +135,9 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
+    # The same one-week wait as the npm entry above, for the same reason.
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies"
       - "github-actions"
