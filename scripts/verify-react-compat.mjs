@@ -47,9 +47,13 @@ for (const version of VERSIONS) {
 
     console.log(`react@${version}`);
     try {
-      run("npm", ["install", `react@${version}`, `react-dom@${version}`, tarball], {
-        cwd: dir,
-      });
+      run(
+        "npm",
+        ["install", `react@${version}`, `react-dom@${version}`, tarball],
+        {
+          cwd: dir,
+        },
+      );
     } catch (error) {
       failed += 1;
       const out = `${error.stdout ?? ""}${error.stderr ?? ""}`;

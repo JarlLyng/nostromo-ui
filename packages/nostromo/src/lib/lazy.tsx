@@ -1,28 +1,35 @@
-import * as React from 'react';
-import { ErrorBoundary } from '../components/core/error-boundary';
+import * as React from "react";
+import { ErrorBoundary } from "../components/core/error-boundary";
 
 interface LazyComponentProps {
   children: React.ReactNode;
   fallback?: React.ComponentType | undefined;
-  errorFallback?: React.ComponentType<{ error: Error; retry: () => void }> | undefined;
+  errorFallback?:
+    React.ComponentType<{ error: Error; retry: () => void }> | undefined;
 }
 
 /**
  * Lazy loading wrapper component with error boundary and loading fallback
  */
-export function LazyComponent({ 
-  children, 
+export function LazyComponent({
+  children,
   fallback: Fallback,
-  errorFallback: ErrorFallback 
+  errorFallback: ErrorFallback,
 }: LazyComponentProps) {
   return (
     <ErrorBoundary
-      fallback={ErrorFallback ? ({ error, resetError }) => {
-        if (!error) return null;
-        return <ErrorFallback error={error} retry={resetError} />;
-      } : undefined}
+      fallback={
+        ErrorFallback
+          ? ({ error, resetError }) => {
+              if (!error) return null;
+              return <ErrorFallback error={error} retry={resetError} />;
+            }
+          : undefined
+      }
     >
-      <React.Suspense fallback={Fallback ? <Fallback /> : <DefaultLoadingFallback />}>
+      <React.Suspense
+        fallback={Fallback ? <Fallback /> : <DefaultLoadingFallback />}
+      >
         {children}
       </React.Suspense>
     </ErrorBoundary>
@@ -48,19 +55,22 @@ export function withLazyLoading<P extends object>(
   options?: {
     fallback?: React.ComponentType;
     errorFallback?: React.ComponentType<{ error: Error; retry: () => void }>;
-  }
+  },
 ) {
   const WrappedComponent = React.forwardRef<unknown, P>((props, _ref) => (
     <LazyComponent
       fallback={options?.fallback}
       errorFallback={options?.errorFallback}
     >
-      {React.createElement(Component, props as P & { ref?: React.Ref<unknown> })}
+      {React.createElement(
+        Component,
+        props as P & { ref?: React.Ref<unknown> },
+      )}
     </LazyComponent>
   ));
-  
+
   WrappedComponent.displayName = `withLazyLoading(${Component.displayName || Component.name})`;
-  
+
   return WrappedComponent;
 }
 
@@ -86,9 +96,9 @@ export function useLazyLoading(options?: {
         }
       },
       {
-        rootMargin: options?.rootMargin || '50px',
+        rootMargin: options?.rootMargin || "50px",
         threshold: options?.threshold || 0.1,
-      }
+      },
     );
 
     observer.observe(element);
@@ -102,10 +112,10 @@ export function useLazyLoading(options?: {
 /**
  * Lazy loading component that only renders when in viewport
  */
-export function LazyInView({ 
-  children, 
+export function LazyInView({
+  children,
   fallback,
-  ...options 
+  ...options
 }: {
   children: React.ReactNode;
   fallback?: React.ReactNode;
@@ -114,7 +124,7 @@ export function LazyInView({
 
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>}>
-      {isVisible ? children : (fallback || <DefaultLoadingFallback />)}
+      {isVisible ? children : fallback || <DefaultLoadingFallback />}
     </div>
   );
 }

@@ -77,13 +77,13 @@ describe("Separator", () => {
 
   it("handles all props correctly", () => {
     render(
-      <Separator 
-        orientation="horizontal" 
-        variant="muted" 
-        size="sm" 
+      <Separator
+        orientation="horizontal"
+        variant="muted"
+        size="sm"
         decorative={false}
         data-testid="test-separator"
-      />
+      />,
     );
     const separator = screen.getByTestId("test-separator");
     expect(separator).toHaveAttribute("role", "separator");

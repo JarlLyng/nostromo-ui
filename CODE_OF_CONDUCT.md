@@ -7,6 +7,7 @@ In the interest of fostering an open and welcoming environment, we as contributo
 ## 📋 Expected Behavior
 
 ### ✅ **Positive Examples**
+
 - Use welcoming and inclusive language
 - Respect differing viewpoints and experiences
 - Accept constructive criticism with humility
@@ -14,6 +15,7 @@ In the interest of fostering an open and welcoming environment, we as contributo
 - Show empathy towards other community members
 
 ### ❌ **Unacceptable Behavior**
+
 - Use of sexualized language or imagery
 - Trolling, insulting or derogatory comments
 - Public or private harassment
@@ -46,11 +48,13 @@ Project maintainers who do not follow or enforce the Code of Conduct in good fai
 ## 📚 Resources
 
 ### **For Developers**
+
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Development Guide](docs/guides/DEVELOPMENT.md)
 - [Security Policy](SECURITY.md)
 
 ### **For Users**
+
 - [Getting Started](README.md)
 - [Component Documentation](https://jarllyng.github.io/nostromo-ui/)
 - [Theming Guide](docs/guides/THEMING.md)
@@ -71,4 +75,4 @@ This Code of Conduct is adapted from the [Contributor Covenant](https://www.cont
 
 **Thank you for contributing to an inclusive and respectful community!** 🤝
 
-*Last updated: January 2025*
+_Last updated: January 2025_

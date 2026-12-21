@@ -1,13 +1,18 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '../accordion';
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "../accordion";
 
 // Extend Jest matchers
 expect.extend(toHaveNoViolations);
 
-describe('Accordion Accessibility', () => {
-  it('should not have accessibility violations', async () => {
+describe("Accordion Accessibility", () => {
+  it("should not have accessibility violations", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
@@ -18,49 +23,49 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Item 2</AccordionTrigger>
           <AccordionContent>Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have proper ARIA attributes for triggers', async () => {
+  it("should have proper ARIA attributes for triggers", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
           <AccordionTrigger>Item 1</AccordionTrigger>
           <AccordionContent>Content 1</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
-    const trigger = screen.getByRole('button', { name: /item 1/i });
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    const trigger = screen.getByRole("button", { name: /item 1/i });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger.id).toMatch(/^accordion-trigger-item-1-/);
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have proper ARIA attributes for content', async () => {
+  it("should have proper ARIA attributes for content", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
           <AccordionTrigger>Item 1</AccordionTrigger>
           <AccordionContent>Content 1</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
-    const content = screen.getByText('Content 1').closest('[role="region"]')!;
+
+    const content = screen.getByText("Content 1").closest('[role="region"]')!;
     expect(content.id).toMatch(/^accordion-content-item-1-/);
-    expect(content).toHaveAttribute('hidden');
-    
+    expect(content).toHaveAttribute("hidden");
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible single accordion', async () => {
+  it("should have accessible single accordion", async () => {
     const { container } = render(
       <Accordion type="single">
         <AccordionItem value="item-1">
@@ -71,14 +76,14 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Single Item 2</AccordionTrigger>
           <AccordionContent>Single Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible multiple accordion', async () => {
+  it("should have accessible multiple accordion", async () => {
     const { container } = render(
       <Accordion type="multiple">
         <AccordionItem value="item-1">
@@ -89,16 +94,16 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Multiple Item 2</AccordionTrigger>
           <AccordionContent>Multiple Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have proper contrast for different variants', async () => {
-    const variants = ['default', 'outlined', 'filled', 'ghost'] as const;
-    
+  it("should have proper contrast for different variants", async () => {
+    const variants = ["default", "outlined", "filled", "ghost"] as const;
+
     for (const variant of variants) {
       const { container } = render(
         <Accordion variant={variant}>
@@ -106,17 +111,17 @@ describe('Accordion Accessibility', () => {
             <AccordionTrigger>Item 1</AccordionTrigger>
             <AccordionContent>Content 1</AccordionContent>
           </AccordionItem>
-        </Accordion>
+        </Accordion>,
       );
-      
+
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     }
   });
 
-  it('should have proper contrast for different sizes', async () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
-    
+  it("should have proper contrast for different sizes", async () => {
+    const sizes = ["sm", "md", "lg"] as const;
+
     for (const size of sizes) {
       const { container } = render(
         <Accordion size={size}>
@@ -124,15 +129,15 @@ describe('Accordion Accessibility', () => {
             <AccordionTrigger>Item 1</AccordionTrigger>
             <AccordionContent>Content 1</AccordionContent>
           </AccordionItem>
-        </Accordion>
+        </Accordion>,
       );
-      
+
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     }
   });
 
-  it('should have accessible disabled items', async () => {
+  it("should have accessible disabled items", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
@@ -143,14 +148,14 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Disabled Item</AccordionTrigger>
           <AccordionContent>Disabled Content</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible controlled accordion', async () => {
+  it("should have accessible controlled accordion", async () => {
     const { container } = render(
       <Accordion value="item-1" onValueChange={() => {}}>
         <AccordionItem value="item-1">
@@ -161,14 +166,14 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Controlled Item 2</AccordionTrigger>
           <AccordionContent>Controlled Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with rich content', async () => {
+  it("should have accessible accordion with rich content", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
@@ -187,30 +192,33 @@ describe('Accordion Accessibility', () => {
             </div>
           </AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with long content', async () => {
-    const longContent = 'This is a very long content that should be accessible and readable. '.repeat(10);
-    
+  it("should have accessible accordion with long content", async () => {
+    const longContent =
+      "This is a very long content that should be accessible and readable. ".repeat(
+        10,
+      );
+
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
           <AccordionTrigger>Long Content Item</AccordionTrigger>
           <AccordionContent>{longContent}</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have proper keyboard navigation', async () => {
+  it("should have proper keyboard navigation", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
@@ -225,14 +233,14 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Item 3</AccordionTrigger>
           <AccordionContent>Content 3</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have proper semantic structure', async () => {
+  it("should have proper semantic structure", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
@@ -243,42 +251,42 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Item 2</AccordionTrigger>
           <AccordionContent>Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with custom className', async () => {
+  it("should have accessible accordion with custom className", async () => {
     const { container } = render(
       <Accordion className="custom-accordion">
         <AccordionItem value="item-1">
           <AccordionTrigger>Item 1</AccordionTrigger>
           <AccordionContent>Content 1</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with collapsible prop', async () => {
+  it("should have accessible accordion with collapsible prop", async () => {
     const { container } = render(
       <Accordion collapsible={false}>
         <AccordionItem value="item-1">
           <AccordionTrigger>Item 1</AccordionTrigger>
           <AccordionContent>Content 1</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with default value', async () => {
+  it("should have accessible accordion with default value", async () => {
     const { container } = render(
       <Accordion defaultValue="item-1">
         <AccordionItem value="item-1">
@@ -289,16 +297,16 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Item 2</AccordionTrigger>
           <AccordionContent>Content 2</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with multiple default values', async () => {
+  it("should have accessible accordion with multiple default values", async () => {
     const { container } = render(
-      <Accordion type="multiple" defaultValue={['item-1', 'item-2']}>
+      <Accordion type="multiple" defaultValue={["item-1", "item-2"]}>
         <AccordionItem value="item-1">
           <AccordionTrigger>Item 1</AccordionTrigger>
           <AccordionContent>Content 1</AccordionContent>
@@ -311,14 +319,14 @@ describe('Accordion Accessibility', () => {
           <AccordionTrigger>Item 3</AccordionTrigger>
           <AccordionContent>Content 3</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have accessible accordion with complex nested content', async () => {
+  it("should have accessible accordion with complex nested content", async () => {
     const { container } = render(
       <Accordion>
         <AccordionItem value="item-1">
@@ -341,9 +349,9 @@ describe('Accordion Accessibility', () => {
             </div>
           </AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

@@ -1,7 +1,12 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor, act, cleanup } from '@testing-library/react';
-import * as React from 'react';
-import { LazyComponent, withLazyLoading, useLazyLoading, LazyInView } from '../lazy';
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, screen, waitFor, act, cleanup } from "@testing-library/react";
+import * as React from "react";
+import {
+  LazyComponent,
+  withLazyLoading,
+  useLazyLoading,
+  LazyInView,
+} from "../lazy";
 
 // Mock console.error to prevent error spam from error boundaries
 const originalConsoleError = console.error;
@@ -23,39 +28,44 @@ let mockObserverInstance: MockIntersectionObserver | null = null;
 
 class MockIntersectionObserver {
   root = null;
-  rootMargin = '';
+  rootMargin = "";
   thresholds: number[] = [];
   private _callback: IntersectionObserverCallback | null = null;
-  
-  constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+
+  constructor(
+    callback: IntersectionObserverCallback,
+    options?: IntersectionObserverInit,
+  ) {
     this._callback = callback;
     // Store instance reference - eslint-disable needed for test mock
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     mockObserverInstance = this;
     if (options?.rootMargin) this.rootMargin = options.rootMargin;
     if (options?.threshold !== undefined) {
-      this.thresholds = Array.isArray(options.threshold) ? options.threshold : [options.threshold];
+      this.thresholds = Array.isArray(options.threshold)
+        ? options.threshold
+        : [options.threshold];
     }
   }
-  
+
   observe(element: Element) {
     mockObserve(element);
   }
-  
+
   unobserve(element: Element) {
     mockUnobserve(element);
   }
-  
+
   disconnect() {
     this._callback = null;
     mockObserverInstance = null;
     return mockDisconnect();
   }
-  
+
   takeRecords() {
     return [];
   }
-  
+
   // Helper method to safely trigger callback
   triggerCallback(entries: IntersectionObserverEntry[]) {
     if (this._callback) {
@@ -64,7 +74,8 @@ class MockIntersectionObserver {
   }
 }
 
-window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+window.IntersectionObserver =
+  MockIntersectionObserver as unknown as typeof IntersectionObserver;
 
 // Cleanup between tests
 beforeEach(() => {
@@ -84,7 +95,7 @@ afterEach(() => {
 
 // Component that throws an error
 const ThrowError = () => {
-  throw new Error('Lazy loading error');
+  throw new Error("Lazy loading error");
 };
 
 // Component that loads successfully
@@ -93,61 +104,68 @@ const SuccessComponent = () => <div>Lazy loaded successfully</div>;
 // Slow loading component
 const SlowComponent = () => {
   const [loaded, setLoaded] = React.useState(false);
-  
+
   React.useEffect(() => {
     const timer = setTimeout(() => setLoaded(true), 100);
     return () => clearTimeout(timer);
   }, []);
-  
+
   return loaded ? <div>Slow component loaded</div> : <div>Loading...</div>;
 };
 
-describe('LazyComponent', () => {
-  it('renders children when loaded successfully', async () => {
+describe("LazyComponent", () => {
+  it("renders children when loaded successfully", async () => {
     render(
       <LazyComponent>
         <SuccessComponent />
-      </LazyComponent>
+      </LazyComponent>,
     );
 
     await waitFor(() => {
-      expect(screen.getByText('Lazy loaded successfully')).toBeInTheDocument();
+      expect(screen.getByText("Lazy loaded successfully")).toBeInTheDocument();
     });
   });
 
-  it('renders default loading fallback', () => {
+  it("renders default loading fallback", () => {
     render(
       <LazyComponent>
         <SlowComponent />
-      </LazyComponent>
+      </LazyComponent>,
     );
 
     // Should show loading text initially
-    expect(screen.getByText('Loading...')).toBeInTheDocument();
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
-  it('renders custom loading fallback', () => {
+  it("renders custom loading fallback", () => {
     const CustomFallback = () => <div>Custom loading...</div>;
-    
+
     // Create a lazy component that will actually suspend
-    const LazySlowComponent = React.lazy(() => 
-      new Promise(resolve => 
-        setTimeout(() => resolve({ default: SlowComponent }), 100)
-      )
+    const LazySlowComponent = React.lazy(
+      () =>
+        new Promise((resolve) =>
+          setTimeout(() => resolve({ default: SlowComponent }), 100),
+        ),
     );
-    
+
     render(
       <LazyComponent fallback={CustomFallback}>
         <LazySlowComponent />
-      </LazyComponent>
+      </LazyComponent>,
     );
 
     // The component should show the custom fallback initially
-    expect(screen.getByText('Custom loading...')).toBeInTheDocument();
+    expect(screen.getByText("Custom loading...")).toBeInTheDocument();
   });
 
-  it('renders error fallback when error occurs', async () => {
-    const CustomErrorFallback = ({ error, retry }: { error: Error; retry: () => void }) => (
+  it("renders error fallback when error occurs", async () => {
+    const CustomErrorFallback = ({
+      error,
+      retry,
+    }: {
+      error: Error;
+      retry: () => void;
+    }) => (
       <div>
         <p>Error: {error.message}</p>
         <button onClick={retry}>Retry</button>
@@ -157,77 +175,83 @@ describe('LazyComponent', () => {
     render(
       <LazyComponent errorFallback={CustomErrorFallback}>
         <ThrowError />
-      </LazyComponent>
+      </LazyComponent>,
     );
 
     // Wait for error boundary to catch and render the error
-    await waitFor(() => {
-      expect(screen.getByText('Error: Lazy loading error')).toBeInTheDocument();
-    }, { timeout: 5000 });
-    expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
+    await waitFor(
+      () => {
+        expect(
+          screen.getByText("Error: Lazy loading error"),
+        ).toBeInTheDocument();
+      },
+      { timeout: 5000 },
+    );
+    expect(screen.getByRole("button", { name: /retry/i })).toBeInTheDocument();
   });
 
-  it('uses default error boundary when no error fallback provided', async () => {
+  it("uses default error boundary when no error fallback provided", async () => {
     render(
       <LazyComponent>
         <ThrowError />
-      </LazyComponent>
+      </LazyComponent>,
     );
 
     // Wait for error boundary to catch and render the default error message
-    await waitFor(() => {
-      expect(screen.getByText('Something went wrong')).toBeInTheDocument();
-    }, { timeout: 5000 });
+    await waitFor(
+      () => {
+        expect(screen.getByText("Something went wrong")).toBeInTheDocument();
+      },
+      { timeout: 5000 },
+    );
   });
 });
 
-describe('withLazyLoading', () => {
-  it('wraps component with lazy loading', () => {
+describe("withLazyLoading", () => {
+  it("wraps component with lazy loading", () => {
     const WrappedComponent = withLazyLoading(SuccessComponent);
-    
+
     render(<WrappedComponent />);
 
-    expect(screen.getByText('Lazy loaded successfully')).toBeInTheDocument();
+    expect(screen.getByText("Lazy loaded successfully")).toBeInTheDocument();
   });
 
-  it('preserves component display name', () => {
+  it("preserves component display name", () => {
     const WrappedComponent = withLazyLoading(SuccessComponent);
-    
-    expect(WrappedComponent.displayName).toBe('withLazyLoading(SuccessComponent)');
+
+    expect(WrappedComponent.displayName).toBe(
+      "withLazyLoading(SuccessComponent)",
+    );
   });
 
-  it('forwards ref correctly', () => {
+  it("forwards ref correctly", () => {
     const ref = React.createRef<HTMLDivElement>();
     const WrappedComponent = withLazyLoading(SuccessComponent);
-    
+
     render(<WrappedComponent ref={ref} />);
 
     // The component should render successfully
-    expect(screen.getByText('Lazy loaded successfully')).toBeInTheDocument();
+    expect(screen.getByText("Lazy loaded successfully")).toBeInTheDocument();
   });
 });
 
-describe('useLazyLoading', () => {
-  it('returns ref and visibility state', () => {
+describe("useLazyLoading", () => {
+  it("returns ref and visibility state", () => {
     const TestComponent = () => {
       const { ref, isVisible } = useLazyLoading();
-      
-      return (
-        <div ref={ref}>
-          {isVisible ? 'Visible' : 'Not visible'}
-        </div>
-      );
+
+      return <div ref={ref}>{isVisible ? "Visible" : "Not visible"}</div>;
     };
 
     render(<TestComponent />);
 
-    expect(screen.getByText('Not visible')).toBeInTheDocument();
+    expect(screen.getByText("Not visible")).toBeInTheDocument();
   });
 
-  it('observes element with intersection observer', () => {
+  it("observes element with intersection observer", () => {
     const TestComponent = () => {
       const { ref } = useLazyLoading();
-      
+
       return <div ref={ref}>Test</div>;
     };
 
@@ -236,13 +260,13 @@ describe('useLazyLoading', () => {
     expect(mockObserve).toHaveBeenCalled();
   });
 
-  it('uses custom options', () => {
+  it("uses custom options", () => {
     const TestComponent = () => {
       const { ref } = useLazyLoading({
-        rootMargin: '100px',
+        rootMargin: "100px",
         threshold: 0.5,
       });
-      
+
       return <div ref={ref}>Test</div>;
     };
 
@@ -251,52 +275,52 @@ describe('useLazyLoading', () => {
     expect(mockObserve).toHaveBeenCalled();
   });
 
-  it('disconnects observer on unmount', () => {
+  it("disconnects observer on unmount", () => {
     const TestComponent = () => {
       const { ref } = useLazyLoading();
-      
+
       return <div ref={ref}>Test</div>;
     };
 
     const { unmount } = render(<TestComponent />);
-    
+
     // Wait for observer to be set up
     expect(mockObserve).toHaveBeenCalled();
-    
+
     unmount();
 
     expect(mockDisconnect).toHaveBeenCalled();
   });
 });
 
-describe('LazyInView', () => {
-  it('renders fallback when not visible', () => {
+describe("LazyInView", () => {
+  it("renders fallback when not visible", () => {
     render(
       <LazyInView fallback={<div>Loading...</div>}>
         <SuccessComponent />
-      </LazyInView>
+      </LazyInView>,
     );
 
-    expect(screen.getByText('Loading...')).toBeInTheDocument();
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
-  it('renders default fallback when not visible', () => {
+  it("renders default fallback when not visible", () => {
     render(
       <LazyInView>
         <SuccessComponent />
-      </LazyInView>
+      </LazyInView>,
     );
 
     // Should show loading spinner (div with animate-spin class)
-    const spinner = document.querySelector('.animate-spin');
+    const spinner = document.querySelector(".animate-spin");
     expect(spinner).toBeInTheDocument();
   });
 
-  it('renders children when visible', async () => {
+  it("renders children when visible", async () => {
     render(
       <LazyInView>
         <SuccessComponent />
-      </LazyInView>
+      </LazyInView>,
     );
 
     // Wait for observer to be set up
@@ -312,24 +336,24 @@ describe('LazyInView', () => {
           intersectionRatio: 1,
           boundingClientRect: {} as DOMRectReadOnly,
           rootBounds: null,
-          target: document.createElement('div'),
+          target: document.createElement("div"),
           time: Date.now(),
         } as IntersectionObserverEntry;
-        
+
         mockObserverInstance.triggerCallback([entry]);
       }
     });
 
     await waitFor(() => {
-      expect(screen.getByText('Lazy loaded successfully')).toBeInTheDocument();
+      expect(screen.getByText("Lazy loaded successfully")).toBeInTheDocument();
     });
   });
 
-  it('uses custom intersection options', () => {
+  it("uses custom intersection options", () => {
     render(
       <LazyInView rootMargin="200px" threshold={0.8}>
         <SuccessComponent />
-      </LazyInView>
+      </LazyInView>,
     );
 
     expect(mockObserve).toHaveBeenCalled();

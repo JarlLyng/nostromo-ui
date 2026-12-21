@@ -8,9 +8,9 @@ describe("RadioGroup", () => {
       <RadioGroup>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     expect(radioGroup).toBeInTheDocument();
   });
@@ -20,9 +20,9 @@ describe("RadioGroup", () => {
       <RadioGroup label="Choose an option">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     expect(screen.getByText("Choose an option")).toBeInTheDocument();
   });
 
@@ -31,9 +31,9 @@ describe("RadioGroup", () => {
       <RadioGroup helperText="Select one option">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     expect(screen.getByText("Select one option")).toBeInTheDocument();
   });
 
@@ -42,9 +42,9 @@ describe("RadioGroup", () => {
       <RadioGroup label="Required selection" required>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     expect(screen.getByText("*")).toBeInTheDocument();
   });
 
@@ -53,11 +53,11 @@ describe("RadioGroup", () => {
       <RadioGroup error>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       expect(radio).toHaveClass("border-destructive");
     });
   });
@@ -67,11 +67,11 @@ describe("RadioGroup", () => {
       <RadioGroup>
         <RadioItem value="option1" label="Option 1" variant="success" />
         <RadioItem value="option2" label="Option 2" variant="success" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       expect(radio).toHaveClass("border-success-500");
     });
   });
@@ -81,11 +81,11 @@ describe("RadioGroup", () => {
       <RadioGroup>
         <RadioItem value="option1" label="Option 1" size="sm" />
         <RadioItem value="option2" label="Option 2" size="sm" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     let radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       expect(radio).toHaveClass("h-3", "w-3");
     });
 
@@ -93,11 +93,11 @@ describe("RadioGroup", () => {
       <RadioGroup>
         <RadioItem value="option1" label="Option 1" size="lg" />
         <RadioItem value="option2" label="Option 2" size="lg" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       expect(radio).toHaveClass("h-5", "w-5");
     });
   });
@@ -107,9 +107,9 @@ describe("RadioGroup", () => {
       <RadioGroup defaultValue="option1">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const firstRadio = screen.getByLabelText("Option 1");
     expect(firstRadio).toBeChecked();
   });
@@ -119,11 +119,11 @@ describe("RadioGroup", () => {
       <RadioGroup disabled>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       expect(radio).toBeDisabled();
     });
   });
@@ -134,9 +134,9 @@ describe("RadioGroup", () => {
       <RadioGroup onValueChange={handleChange}>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const firstRadio = screen.getByLabelText("Option 1");
     fireEvent.click(firstRadio);
     expect(handleChange).toHaveBeenCalledWith("option1");
@@ -148,9 +148,9 @@ describe("RadioGroup", () => {
       <RadioGroup ref={ref}>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     expect(ref).toHaveBeenCalled();
   });
 
@@ -159,9 +159,9 @@ describe("RadioGroup", () => {
       <RadioGroup className="custom-class">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     expect(radioGroup).toHaveClass("custom-class");
   });
@@ -171,9 +171,9 @@ describe("RadioGroup", () => {
       <RadioGroup error helperText="Error message" label="Test group">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     expect(radioGroup).toHaveAttribute("aria-invalid", "true");
     expect(radioGroup).toHaveAttribute("aria-describedby");
@@ -185,9 +185,9 @@ describe("RadioGroup", () => {
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
         <RadioItem value="option3" label="Option 3" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     expect(radioGroup).toHaveClass("grid-cols-2");
   });
@@ -197,9 +197,9 @@ describe("RadioGroup", () => {
       <RadioGroup orientation="vertical">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     expect(radioGroup).toHaveClass("grid-cols-1");
   });
@@ -208,7 +208,7 @@ describe("RadioGroup", () => {
 describe("RadioItem", () => {
   it("renders a radio input", () => {
     render(<RadioItem value="option1" label="Option 1" />);
-    
+
     const radio = screen.getByRole("radio");
     expect(radio).toBeInTheDocument();
     expect(radio).toHaveAttribute("type", "radio");
@@ -217,21 +217,23 @@ describe("RadioItem", () => {
 
   it("renders with a label", () => {
     render(<RadioItem value="option1" label="Option 1" />);
-    
+
     expect(screen.getByText("Option 1")).toBeInTheDocument();
     expect(screen.getByLabelText("Option 1")).toBeInTheDocument();
   });
 
   it("handles disabled state", () => {
     render(<RadioItem value="option1" label="Option 1" disabled />);
-    
+
     const radio = screen.getByRole("radio");
     expect(radio).toBeDisabled();
   });
 
   it("applies size variants correctly", () => {
-    const { rerender } = render(<RadioItem value="option1" label="Option 1" size="sm" />);
-    
+    const { rerender } = render(
+      <RadioItem value="option1" label="Option 1" size="sm" />,
+    );
+
     let radio = screen.getByRole("radio");
     expect(radio).toHaveClass("h-3", "w-3");
 
@@ -241,8 +243,10 @@ describe("RadioItem", () => {
   });
 
   it("applies variant styling correctly", () => {
-    const { rerender } = render(<RadioItem value="option1" label="Option 1" variant="error" />);
-    
+    const { rerender } = render(
+      <RadioItem value="option1" label="Option 1" variant="error" />,
+    );
+
     let radio = screen.getByRole("radio");
     expect(radio).toHaveClass("border-destructive");
 
@@ -254,13 +258,15 @@ describe("RadioItem", () => {
   it("forwards ref correctly", () => {
     const ref = vi.fn();
     render(<RadioItem value="option1" label="Option 1" ref={ref} />);
-    
+
     expect(ref).toHaveBeenCalled();
   });
 
   it("applies custom className", () => {
-    render(<RadioItem value="option1" label="Option 1" className="custom-class" />);
-    
+    render(
+      <RadioItem value="option1" label="Option 1" className="custom-class" />,
+    );
+
     const radio = screen.getByRole("radio");
     expect(radio).toHaveClass("custom-class");
   });

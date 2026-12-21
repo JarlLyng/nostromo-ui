@@ -25,16 +25,20 @@ describe("Breadcrumb Accessibility", () => {
   });
 
   it("should not have any axe violations with compact variant", async () => {
-    const { container } = render(<Breadcrumb items={mockItems} variant="compact" />);
+    const { container } = render(
+      <Breadcrumb items={mockItems} variant="compact" />,
+    );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
   });
 
   it("should not have any axe violations with different separators", async () => {
     const separators = ["slash", "arrow", "dot"] as const;
-    
+
     for (const separator of separators) {
-      const { container } = render(<Breadcrumb items={mockItems} separator={separator} />);
+      const { container } = render(
+        <Breadcrumb items={mockItems} separator={separator} />,
+      );
       const results = await axe(container);
       expect(results.violations).toHaveLength(0);
     }
@@ -50,7 +54,7 @@ describe("Breadcrumb Accessibility", () => {
     render(<Breadcrumb items={mockItems} />);
     const list = screen.getByRole("list");
     expect(list).toBeInTheDocument();
-    
+
     const listItems = screen.getAllByRole("listitem");
     expect(listItems).toHaveLength(mockItems.length);
   });
@@ -76,7 +80,7 @@ describe("Breadcrumb Accessibility", () => {
   it("should support keyboard navigation", async () => {
     render(<Breadcrumb items={mockItems} />);
     const homeLink = screen.getByRole("link", { name: "Home" });
-    
+
     // Tab to focus
     homeLink.focus();
     expect(homeLink).toHaveFocus();
@@ -86,7 +90,7 @@ describe("Breadcrumb Accessibility", () => {
     render(<Breadcrumb items={mockItems} />);
     const nav = screen.getByRole("navigation");
     expect(nav.tagName).toBe("NAV");
-    
+
     const list = screen.getByRole("list");
     expect(list.tagName).toBe("OL");
   });
@@ -111,7 +115,7 @@ describe("Breadcrumb Accessibility", () => {
 
   it("should support screen reader navigation", async () => {
     render(<Breadcrumb items={mockItems} />);
-    
+
     // Check that all items are accessible
     expect(screen.getByText("Home")).toBeInTheDocument();
     expect(screen.getByText("Products")).toBeInTheDocument();
@@ -122,7 +126,7 @@ describe("Breadcrumb Accessibility", () => {
   it("should have proper focus management", async () => {
     render(<Breadcrumb items={mockItems} />);
     const homeLink = screen.getByText("Home");
-    
+
     // Focus should be manageable - check if element can receive focus
     expect(homeLink.closest("a")).toBeInTheDocument();
     expect(homeLink.closest("a")).toHaveAttribute("href", "/");
@@ -134,7 +138,7 @@ describe("Breadcrumb Accessibility", () => {
       { label: "Products", href: "/products" },
       { label: "Current", current: true },
     ];
-    
+
     render(<Breadcrumb items={itemsWithCurrent} />);
     const currentItem = screen.getByText("Current");
     // Check that the current item has aria-current attribute on the outer span
@@ -143,7 +147,7 @@ describe("Breadcrumb Accessibility", () => {
 
   it("should have proper separator accessibility", async () => {
     render(<Breadcrumb items={mockItems} separator="slash" />);
-    
+
     // Separators should be present but not interfere with navigation
     const separators = screen.getAllByText("/");
     expect(separators.length).toBe(3); // 3 separators for 4 items

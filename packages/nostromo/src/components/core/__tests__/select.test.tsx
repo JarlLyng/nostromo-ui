@@ -1,6 +1,15 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel, SelectSeparator } from '../select';
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen } from "@testing-library/react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SelectGroup,
+  SelectLabel,
+  SelectSeparator,
+} from "../select";
 
 // Mock DOM methods that are not available in JSDOM
 beforeEach(() => {
@@ -8,13 +17,13 @@ beforeEach(() => {
   Element.prototype.hasPointerCapture = vi.fn(() => false);
   Element.prototype.setPointerCapture = vi.fn();
   Element.prototype.releasePointerCapture = vi.fn();
-  
+
   // Mock scrollIntoView
   Element.prototype.scrollIntoView = vi.fn();
 });
 
-describe('Select', () => {
-  it('renders with default props', () => {
+describe("Select", () => {
+  it("renders with default props", () => {
     render(
       <Select defaultValue="apple">
         <SelectTrigger>
@@ -24,14 +33,14 @@ describe('Select', () => {
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toBeInTheDocument();
-    expect(screen.getByText('Apple')).toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
+    expect(screen.getByText("Apple")).toBeInTheDocument();
   });
 
-  it('renders trigger with correct attributes', () => {
+  it("renders trigger with correct attributes", () => {
     render(
       <Select>
         <SelectTrigger>
@@ -41,16 +50,16 @@ describe('Select', () => {
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    const trigger = screen.getByRole('combobox');
+    const trigger = screen.getByRole("combobox");
     expect(trigger).toBeInTheDocument();
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(trigger).toHaveAttribute('aria-autocomplete', 'none');
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveAttribute("aria-autocomplete", "none");
   });
 
-  it('applies correct classes for different variants', () => {
+  it("applies correct classes for different variants", () => {
     const { rerender } = render(
       <Select defaultValue="apple">
         <SelectTrigger variant="default">
@@ -59,10 +68,10 @@ describe('Select', () => {
         <SelectContent>
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toHaveClass('border-border');
+    expect(screen.getByRole("combobox")).toHaveClass("border-border");
 
     rerender(
       <Select defaultValue="apple">
@@ -72,10 +81,13 @@ describe('Select', () => {
         <SelectContent variant="outline">
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toHaveClass('border-2', 'border-border');
+    expect(screen.getByRole("combobox")).toHaveClass(
+      "border-2",
+      "border-border",
+    );
 
     rerender(
       <Select defaultValue="apple">
@@ -85,13 +97,16 @@ describe('Select', () => {
         <SelectContent variant="ghost">
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toHaveClass('border-transparent', 'bg-transparent');
+    expect(screen.getByRole("combobox")).toHaveClass(
+      "border-transparent",
+      "bg-transparent",
+    );
   });
 
-  it('applies correct classes for different sizes', () => {
+  it("applies correct classes for different sizes", () => {
     const { rerender } = render(
       <Select defaultValue="apple">
         <SelectTrigger size="sm">
@@ -100,10 +115,15 @@ describe('Select', () => {
         <SelectContent>
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toHaveClass('h-8', 'px-2', 'py-1', 'text-xs');
+    expect(screen.getByRole("combobox")).toHaveClass(
+      "h-8",
+      "px-2",
+      "py-1",
+      "text-xs",
+    );
 
     rerender(
       <Select defaultValue="apple">
@@ -113,13 +133,18 @@ describe('Select', () => {
         <SelectContent>
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toHaveClass('h-12', 'px-4', 'py-3', 'text-base');
+    expect(screen.getByRole("combobox")).toHaveClass(
+      "h-12",
+      "px-4",
+      "py-3",
+      "text-base",
+    );
   });
 
-  it('handles disabled state correctly', () => {
+  it("handles disabled state correctly", () => {
     render(
       <Select disabled>
         <SelectTrigger>
@@ -128,15 +153,18 @@ describe('Select', () => {
         <SelectContent>
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    const trigger = screen.getByRole('combobox');
+    const trigger = screen.getByRole("combobox");
     expect(trigger).toBeDisabled();
-    expect(trigger).toHaveClass('disabled:cursor-not-allowed', 'disabled:opacity-50');
+    expect(trigger).toHaveClass(
+      "disabled:cursor-not-allowed",
+      "disabled:opacity-50",
+    );
   });
 
-  it('handles disabled items correctly', () => {
+  it("handles disabled items correctly", () => {
     render(
       <Select>
         <SelectTrigger>
@@ -148,16 +176,16 @@ describe('Select', () => {
             Banana
           </SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     // Just verify the component renders without errors
-    expect(screen.getByRole('combobox')).toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
   });
 
-  it('calls onValueChange when value changes', () => {
+  it("calls onValueChange when value changes", () => {
     const onValueChange = vi.fn();
-    
+
     render(
       <Select onValueChange={onValueChange}>
         <SelectTrigger>
@@ -167,14 +195,14 @@ describe('Select', () => {
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     // Just verify the component renders with the callback
-    expect(screen.getByRole('combobox')).toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
   });
 
-  it('renders with groups and labels', () => {
+  it("renders with groups and labels", () => {
     render(
       <Select>
         <SelectTrigger>
@@ -192,14 +220,14 @@ describe('Select', () => {
             <SelectItem value="carrot">Carrot</SelectItem>
           </SelectGroup>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
     // Just verify the component renders without errors
-    expect(screen.getByRole('combobox')).toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
   });
 
-  it('renders with custom className', () => {
+  it("renders with custom className", () => {
     render(
       <Select defaultValue="apple">
         <SelectTrigger className="custom-trigger">
@@ -210,15 +238,15 @@ describe('Select', () => {
             Apple
           </SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByRole('combobox')).toHaveClass('custom-trigger');
+    expect(screen.getByRole("combobox")).toHaveClass("custom-trigger");
   });
 
-  it('handles controlled mode correctly', () => {
+  it("handles controlled mode correctly", () => {
     const onValueChange = vi.fn();
-    
+
     render(
       <Select value="apple" onValueChange={onValueChange}>
         <SelectTrigger>
@@ -228,14 +256,14 @@ describe('Select', () => {
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    const trigger = screen.getByRole('combobox');
-    expect(trigger).toHaveTextContent('Apple');
+    const trigger = screen.getByRole("combobox");
+    expect(trigger).toHaveTextContent("Apple");
   });
 
-  it('shows placeholder when no value is selected', () => {
+  it("shows placeholder when no value is selected", () => {
     render(
       <Select>
         <SelectTrigger>
@@ -244,9 +272,9 @@ describe('Select', () => {
         <SelectContent>
           <SelectItem value="apple">Apple</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     );
 
-    expect(screen.getByText('Select a fruit')).toBeInTheDocument();
+    expect(screen.getByText("Select a fruit")).toBeInTheDocument();
   });
 });

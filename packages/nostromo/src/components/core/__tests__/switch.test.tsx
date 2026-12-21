@@ -23,7 +23,9 @@ describe("Switch", () => {
     render(<Switch error helperText="This is an error" />);
     const switchElement = screen.getByRole("switch");
     expect(switchElement).toHaveAttribute("aria-invalid", "true");
-    expect(screen.getByText("This is an error")).toHaveClass("text-destructive");
+    expect(screen.getByText("This is an error")).toHaveClass(
+      "text-destructive",
+    );
   });
 
   it("renders as checked when defaultChecked is true", () => {
@@ -41,8 +43,12 @@ describe("Switch", () => {
     render(<Switch onCheckedChange={handleChange} />);
     const switchElement = screen.getByRole("switch");
     fireEvent.click(switchElement);
-    await waitFor(() => expect(handleChange).toHaveBeenCalledTimes(1), { timeout: 5000 });
-    await waitFor(() => expect(handleChange).toHaveBeenCalledWith(true), { timeout: 5000 });
+    await waitFor(() => expect(handleChange).toHaveBeenCalledTimes(1), {
+      timeout: 5000,
+    });
+    await waitFor(() => expect(handleChange).toHaveBeenCalledWith(true), {
+      timeout: 5000,
+    });
   });
 
   it("does not call onChange when disabled and clicked", () => {
@@ -83,13 +89,19 @@ describe("Switch", () => {
 
   it("applies correct variant styling based on prop", () => {
     const { rerender } = render(<Switch variant="default" />);
-    expect(screen.getByRole("switch")).toHaveClass("data-[state=checked]:bg-primary");
+    expect(screen.getByRole("switch")).toHaveClass(
+      "data-[state=checked]:bg-primary",
+    );
 
     rerender(<Switch variant="error" />);
-    expect(screen.getByRole("switch")).toHaveClass("data-[state=checked]:bg-destructive");
+    expect(screen.getByRole("switch")).toHaveClass(
+      "data-[state=checked]:bg-destructive",
+    );
 
     rerender(<Switch variant="success" />);
-    expect(screen.getByRole("switch")).toHaveClass("data-[state=checked]:bg-success");
+    expect(screen.getByRole("switch")).toHaveClass(
+      "data-[state=checked]:bg-success",
+    );
   });
 
   it("applies correct size styling based on prop", () => {
@@ -104,7 +116,9 @@ describe("Switch", () => {
   });
 
   it("handles controlled state correctly", () => {
-    const { rerender } = render(<Switch checked={false} onCheckedChange={vi.fn()} />);
+    const { rerender } = render(
+      <Switch checked={false} onCheckedChange={vi.fn()} />,
+    );
     expect(screen.getByRole("switch")).not.toBeChecked();
 
     rerender(<Switch checked={true} onCheckedChange={vi.fn()} />);

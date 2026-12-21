@@ -1,5 +1,12 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "../breadcrumb";
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "../breadcrumb";
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
 
@@ -41,7 +48,9 @@ describe("Breadcrumb", () => {
   });
 
   it("renders with different separators", () => {
-    const { rerender } = render(<Breadcrumb items={mockItems} separator="slash" />);
+    const { rerender } = render(
+      <Breadcrumb items={mockItems} separator="slash" />,
+    );
     expect(screen.getAllByText("/")).toHaveLength(3); // 3 separators for 4 items
 
     rerender(<Breadcrumb items={mockItems} separator="arrow" />);
@@ -66,10 +75,10 @@ describe("Breadcrumb", () => {
   it("calls onItemClick when item is clicked", () => {
     const handleItemClick = vi.fn();
     render(<Breadcrumb items={mockItems} onItemClick={handleItemClick} />);
-    
+
     const homeLink = screen.getByText("Home");
     fireEvent.click(homeLink);
-    
+
     expect(handleItemClick).toHaveBeenCalledWith(mockItems[0], 0);
   });
 
@@ -96,10 +105,7 @@ describe("Breadcrumb", () => {
   });
 
   it("renders spans for items without href", () => {
-    const itemsWithoutHref = [
-      { label: "Home" },
-      { label: "Current" },
-    ];
+    const itemsWithoutHref = [{ label: "Home" }, { label: "Current" }];
     render(<Breadcrumb items={itemsWithoutHref} />);
     const homeSpan = screen.getByText("Home");
     expect(homeSpan.closest("a")).not.toBeInTheDocument();
@@ -135,7 +141,7 @@ describe("BreadcrumbItem", () => {
     render(
       <BreadcrumbList>
         <BreadcrumbItem>Item</BreadcrumbItem>
-      </BreadcrumbList>
+      </BreadcrumbList>,
     );
     expect(screen.getByText("Item")).toBeInTheDocument();
   });
@@ -144,7 +150,7 @@ describe("BreadcrumbItem", () => {
     render(
       <BreadcrumbList>
         <BreadcrumbItem className="custom-class">Item</BreadcrumbItem>
-      </BreadcrumbList>
+      </BreadcrumbList>,
     );
     expect(screen.getByText("Item").closest("li")).toHaveClass("custom-class");
   });
@@ -154,7 +160,7 @@ describe("BreadcrumbItem", () => {
     render(
       <BreadcrumbList>
         <BreadcrumbItem ref={ref}>Item</BreadcrumbItem>
-      </BreadcrumbList>
+      </BreadcrumbList>,
     );
     expect(ref.current).toBeInstanceOf(HTMLLIElement);
   });
@@ -168,17 +174,28 @@ describe("BreadcrumbLink", () => {
 
   it("renders as anchor by default", () => {
     render(<BreadcrumbLink href="/test">Link</BreadcrumbLink>);
-    expect(screen.getByText("Link").closest("a")).toHaveAttribute("href", "/test");
+    expect(screen.getByText("Link").closest("a")).toHaveAttribute(
+      "href",
+      "/test",
+    );
   });
 
   it("applies custom className", () => {
-    render(<BreadcrumbLink href="/test" className="custom-class">Link</BreadcrumbLink>);
+    render(
+      <BreadcrumbLink href="/test" className="custom-class">
+        Link
+      </BreadcrumbLink>,
+    );
     expect(screen.getByText("Link").closest("a")).toHaveClass("custom-class");
   });
 
   it("forwards ref correctly", () => {
     const ref = React.createRef<HTMLAnchorElement>();
-    render(<BreadcrumbLink href="/test" ref={ref}>Link</BreadcrumbLink>);
+    render(
+      <BreadcrumbLink href="/test" ref={ref}>
+        Link
+      </BreadcrumbLink>,
+    );
     expect(ref.current).toBeInstanceOf(HTMLAnchorElement);
   });
 });
@@ -197,7 +214,9 @@ describe("BreadcrumbPage", () => {
   });
 
   it("applies custom className", () => {
-    render(<BreadcrumbPage className="custom-class">Current Page</BreadcrumbPage>);
+    render(
+      <BreadcrumbPage className="custom-class">Current Page</BreadcrumbPage>,
+    );
     expect(screen.getByText("Current Page")).toHaveClass("custom-class");
   });
 
@@ -222,7 +241,9 @@ describe("BreadcrumbSeparator", () => {
   });
 
   it("applies custom className", () => {
-    render(<BreadcrumbSeparator className="custom-class">/</BreadcrumbSeparator>);
+    render(
+      <BreadcrumbSeparator className="custom-class">/</BreadcrumbSeparator>,
+    );
     expect(screen.getByText("/").closest("li")).toHaveClass("custom-class");
   });
 });

@@ -14,17 +14,20 @@ Controls the base path for assets and routing.
 - **For custom domain**: Set `NEXT_PUBLIC_BASE_PATH=""` (empty string)
 
 If not set, the default behavior is:
+
 - Production: `/nostromo-ui` (GitHub Pages)
 - Development: `` (empty, root path)
 
 ### Examples
 
 **GitHub Pages deployment:**
+
 ```bash
 NEXT_PUBLIC_BASE_PATH="/nostromo-ui" pnpm build
 ```
 
 **Custom domain deployment:**
+
 ```bash
 NEXT_PUBLIC_BASE_PATH="" pnpm build
 ```
@@ -48,10 +51,10 @@ pnpm export
 ## Deployment
 
 The site is configured for static export (`output: 'export'`), making it compatible with:
+
 - GitHub Pages
 - Netlify
 - Vercel
 - Any static hosting service
 
 Make sure to set `NEXT_PUBLIC_BASE_PATH` appropriately for your hosting setup.
-

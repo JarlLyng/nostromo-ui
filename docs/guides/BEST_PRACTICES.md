@@ -42,7 +42,7 @@ Use compound components for complex UI patterns:
 </Card>
 
 // ❌ Avoid: Monolithic components
-<Card 
+<Card
   title="Project Dashboard"
   description="Overview of your projects"
   content="..."
@@ -133,7 +133,11 @@ export function UserCard({ user, onEdit, onDelete }: UserCardProps) {
             <Icon name="edit" size="sm" />
             Edit
           </Button>
-          <Button variant="destructive" size="sm" onClick={() => onDelete(user)}>
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={() => onDelete(user)}
+          >
             <Icon name="trash" size="sm" />
             Delete
           </Button>
@@ -157,7 +161,12 @@ interface PageLayoutProps {
   actions?: React.ReactNode;
 }
 
-export function PageLayout({ children, title, description, actions }: PageLayoutProps) {
+export function PageLayout({
+  children,
+  title,
+  description,
+  actions,
+}: PageLayoutProps) {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
@@ -166,7 +175,9 @@ export function PageLayout({ children, title, description, actions }: PageLayout
             <div className="flex items-center justify-between">
               <div>
                 {title && <h1 className="text-3xl font-bold">{title}</h1>}
-                {description && <p className="text-muted-foreground mt-2">{description}</p>}
+                {description && (
+                  <p className="text-muted-foreground mt-2">{description}</p>
+                )}
               </div>
               {actions && <div className="flex space-x-2">{actions}</div>}
             </div>
@@ -190,11 +201,16 @@ export function PageLayout({ children, title, description, actions }: PageLayout
   }
 >
   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {users.map(user => (
-      <UserCard key={user.id} user={user} onEdit={handleEdit} onDelete={handleDelete} />
+    {users.map((user) => (
+      <UserCard
+        key={user.id}
+        user={user}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
     ))}
   </div>
-</PageLayout>
+</PageLayout>;
 ```
 
 ---
@@ -207,12 +223,12 @@ Use individual imports to enable tree shaking:
 
 ```tsx
 // ✅ Good: Individual imports
-import { Button } from '@jarllyng/nostromo/button';
-import { Input } from '@jarllyng/nostromo/input';
-import { Dialog } from '@jarllyng/nostromo/dialog';
+import { Button } from "@jarllyng/nostromo/button";
+import { Input } from "@jarllyng/nostromo/input";
+import { Dialog } from "@jarllyng/nostromo/dialog";
 
 // ❌ Avoid: Package imports (larger bundle)
-import { Button, Input, Dialog } from '@jarllyng/nostromo';
+import { Button, Input, Dialog } from "@jarllyng/nostromo";
 ```
 
 ### Lazy Loading
@@ -221,10 +237,10 @@ Implement lazy loading for heavy components:
 
 ```tsx
 // ✅ Good: Lazy loading
-import { lazy, Suspense } from 'react';
-import { Skeleton } from '@jarllyng/nostromo/skeleton';
+import { lazy, Suspense } from "react";
+import { Skeleton } from "@jarllyng/nostromo/skeleton";
 
-const HeavyChart = lazy(() => import('./HeavyChart'));
+const HeavyChart = lazy(() => import("./HeavyChart"));
 
 function Dashboard() {
   return (
@@ -234,11 +250,9 @@ function Dashboard() {
           <CardHeader>
             <CardTitle>Quick Stats</CardTitle>
           </CardHeader>
-          <CardContent>
-            {/* Lightweight content */}
-          </CardContent>
+          <CardContent>{/* Lightweight content */}</CardContent>
         </Card>
-        
+
         <Suspense fallback={<Skeleton className="h-64 w-full" />}>
           <HeavyChart />
         </Suspense>
@@ -259,15 +273,15 @@ interface ExpensiveListProps {
   onItemClick: (item: Item) => void;
 }
 
-export const ExpensiveList = React.memo(function ExpensiveList({ 
-  items, 
-  onItemClick 
+export const ExpensiveList = React.memo(function ExpensiveList({
+  items,
+  onItemClick,
 }: ExpensiveListProps) {
   return (
     <div className="space-y-2">
-      {items.map(item => (
-        <div 
-          key={item.id} 
+      {items.map((item) => (
+        <div
+          key={item.id}
           className="p-4 border rounded-lg cursor-pointer hover:bg-muted"
           onClick={() => onItemClick(item)}
         >
@@ -285,7 +299,7 @@ For large lists, implement virtual scrolling:
 
 ```tsx
 // ✅ Good: Virtual scrolling for large datasets
-import { FixedSizeList as List } from 'react-window';
+import { FixedSizeList as List } from "react-window";
 
 interface VirtualListProps {
   items: Item[];
@@ -293,7 +307,13 @@ interface VirtualListProps {
 }
 
 export function VirtualList({ items, height }: VirtualListProps) {
-  const Row = ({ index, style }: { index: number; style: React.CSSProperties }) => (
+  const Row = ({
+    index,
+    style,
+  }: {
+    index: number;
+    style: React.CSSProperties;
+  }) => (
     <div style={style} className="p-4 border-b">
       <div className="flex items-center space-x-3">
         <Avatar>
@@ -309,12 +329,7 @@ export function VirtualList({ items, height }: VirtualListProps) {
   );
 
   return (
-    <List
-      height={height}
-      itemCount={items.length}
-      itemSize={80}
-      width="100%"
-    >
+    <List height={height} itemCount={items.length} itemSize={80} width="100%">
       {Row}
     </List>
   );
@@ -344,6 +359,7 @@ Use CSS variables for theming instead of runtime calculations:
 For detailed accessibility information, see [ACCESSIBILITY_GUIDE.md](./ACCESSIBILITY_GUIDE.md).
 
 **Key Points:**
+
 - Use semantic HTML elements
 - Add ARIA attributes for complex interactions
 - Implement proper focus management
@@ -357,6 +373,7 @@ For detailed accessibility information, see [ACCESSIBILITY_GUIDE.md](./ACCESSIBI
 For detailed theming information, see [THEMING.md](./THEMING.md).
 
 **Key Points:**
+
 - **Use semantic color tokens** - Always use semantic tokens (background, foreground, muted, primary, etc.) instead of hardcoded colors
 - **WCAG AA compliance** - All semantic color pairs are validated for WCAG 2.1 AA contrast requirements
 - Use CSS variables for consistent theming
@@ -389,6 +406,7 @@ Nostromo UI uses semantic color tokens to ensure consistent theming and WCAG AA 
 ```
 
 **Available Semantic Tokens:**
+
 - `background` / `foreground` - Main background and text colors
 - `muted` / `muted-foreground` - Muted backgrounds and text
 - `card` / `card-foreground` - Card backgrounds and text
@@ -425,11 +443,7 @@ interface UserCardProps {
 }
 
 export function UserCard({ user, onEdit, onDelete, className }: UserCardProps) {
-  return (
-    <Card className={className}>
-      {/* Component content */}
-    </Card>
-  );
+  return <Card className={className}>{/* Component content */}</Card>;
 }
 ```
 
@@ -446,14 +460,28 @@ interface DataTableProps<T> {
   loading?: boolean;
 }
 
-export function DataTable<T>({ data, columns, onRowClick, loading }: DataTableProps<T>) {
+export function DataTable<T>({
+  data,
+  columns,
+  onRowClick,
+  loading,
+}: DataTableProps<T>) {
   return (
-    <Table data={data} columns={columns} onRowClick={onRowClick} loading={loading} />
+    <Table
+      data={data}
+      columns={columns}
+      onRowClick={onRowClick}
+      loading={loading}
+    />
   );
 }
 
 // Usage
-<DataTable<User> data={users} columns={userColumns} onRowClick={handleUserClick} />
+<DataTable<User>
+  data={users}
+  columns={userColumns}
+  onRowClick={handleUserClick}
+/>;
 ```
 
 ### Event Handlers
@@ -473,12 +501,8 @@ function Form({ onSubmit, onCancel }: FormProps) {
     const formData = new FormData(e.currentTarget);
     onSubmit(formData);
   };
-  
-  return (
-    <form onSubmit={handleSubmit}>
-      {/* Form content */}
-    </form>
-  );
+
+  return <form onSubmit={handleSubmit}>{/* Form content */}</form>;
 }
 ```
 
@@ -489,6 +513,7 @@ function Form({ onSubmit, onCancel }: FormProps) {
 For detailed testing examples, see [DEVELOPMENT.md](./DEVELOPMENT.md#testing).
 
 **Key Points:**
+
 - Test components in isolation with Vitest + Testing Library
 - Test accessibility with axe-core
 - Test component interactions with integration tests
@@ -510,54 +535,56 @@ interface UserFormProps {
 
 export function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
   const [formData, setFormData] = useState({
-    name: user?.name || '',
-    email: user?.email || '',
+    name: user?.name || "",
+    email: user?.email || "",
   });
-  
+
   const [errors, setErrors] = useState<Record<string, string>>({});
-  
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Validation
     const newErrors: Record<string, string> = {};
-    if (!formData.name) newErrors.name = 'Name is required';
-    if (!formData.email) newErrors.email = 'Email is required';
-    
+    if (!formData.name) newErrors.name = "Name is required";
+    if (!formData.email) newErrors.email = "Email is required";
+
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
-    
+
     onSubmit(formData as User);
   };
-  
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <Input
         label="Name"
         value={formData.name}
-        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+        onChange={(e) =>
+          setFormData((prev) => ({ ...prev, name: e.target.value }))
+        }
         error={!!errors.name}
         helperText={errors.name}
       />
-      
+
       <Input
         label="Email"
         type="email"
         value={formData.email}
-        onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+        onChange={(e) =>
+          setFormData((prev) => ({ ...prev, email: e.target.value }))
+        }
         error={!!errors.email}
         helperText={errors.email}
       />
-      
+
       <div className="flex justify-end space-x-2">
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">
-          Save
-        </Button>
+        <Button type="submit">Save</Button>
       </div>
     </form>
   );
@@ -588,7 +615,7 @@ function UserList({ users, loading, error }: UserListProps) {
       </div>
     );
   }
-  
+
   if (error) {
     return (
       <Alert variant="error">
@@ -599,10 +626,10 @@ function UserList({ users, loading, error }: UserListProps) {
       </Alert>
     );
   }
-  
+
   return (
     <div className="space-y-4">
-      {users.map(user => (
+      {users.map((user) => (
         <UserCard key={user.id} user={user} />
       ))}
     </div>
@@ -622,15 +649,15 @@ class ComponentErrorBoundary extends React.Component<
     super(props);
     this.state = { hasError: false };
   }
-  
+
   static getDerivedStateFromError(error: Error) {
     return { hasError: true, error };
   }
-  
+
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('Component error:', error, errorInfo);
+    console.error("Component error:", error, errorInfo);
   }
-  
+
   render() {
     if (this.state.hasError) {
       return (
@@ -642,7 +669,7 @@ class ComponentErrorBoundary extends React.Component<
         </Alert>
       );
     }
-    
+
     return this.props.children;
   }
 }
@@ -685,9 +712,9 @@ class ComponentErrorBoundary extends React.Component<
 </Component>
 
 // ❌ Avoid: Runtime theme calculations
-<div style={{ 
+<div style={{
   backgroundColor: theme.colors.primary,
-  color: theme.colors.text 
+  color: theme.colors.text
 }}>
   Content
 </div>
@@ -703,7 +730,7 @@ class ComponentErrorBoundary extends React.Component<
 </button>
 
 // ✅ Good: Include accessibility attributes
-<button 
+<button
   onClick={handleClick}
   aria-label="Close dialog"
 >
@@ -738,4 +765,4 @@ Document your custom components and their usage patterns.
 
 ---
 
-*These best practices are based on modern React patterns, accessibility standards, and performance optimization techniques.*
+_These best practices are based on modern React patterns, accessibility standards, and performance optimization techniques._

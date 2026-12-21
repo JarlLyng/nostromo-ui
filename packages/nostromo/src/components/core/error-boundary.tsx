@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -8,7 +8,9 @@ interface ErrorBoundaryState {
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
-  fallback?: React.ComponentType<{ error: Error | undefined; resetError: () => void }> | undefined;
+  fallback?:
+    | React.ComponentType<{ error: Error | undefined; resetError: () => void }>
+    | undefined;
   onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
 }
 
@@ -16,7 +18,10 @@ interface ErrorBoundaryProps {
  * ErrorBoundary component that catches JavaScript errors anywhere in the child component tree,
  * logs those errors, and displays a fallback UI instead of the component tree that crashed.
  */
-export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+export class ErrorBoundary extends React.Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: undefined, errorInfo: undefined };
@@ -29,8 +34,11 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
   override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log the error to console in development
-    if (typeof window !== 'undefined' && window.location?.hostname === 'localhost') {
-      console.error('ErrorBoundary caught an error:', error, errorInfo);
+    if (
+      typeof window !== "undefined" &&
+      window.location?.hostname === "localhost"
+    ) {
+      console.error("ErrorBoundary caught an error:", error, errorInfo);
     }
 
     // Call the onError callback if provided
@@ -49,7 +57,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
       // Render custom fallback UI if provided
       if (this.props.fallback) {
         const FallbackComponent = this.props.fallback;
-        return <FallbackComponent error={this.state.error} resetError={this.resetError} />;
+        return (
+          <FallbackComponent
+            error={this.state.error}
+            resetError={this.resetError}
+          />
+        );
       }
 
       // Default fallback UI
@@ -69,17 +82,19 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               Try again
             </button>
           </div>
-          {typeof window !== 'undefined' && window.location?.hostname === 'localhost' && this.state.error && (
-            <details className="mt-4 w-full max-w-md">
-              <summary className="cursor-pointer text-sm font-medium text-muted-foreground">
-                Error Details (Development)
-              </summary>
-              <pre className="mt-2 overflow-auto rounded bg-muted p-2 text-xs text-muted-foreground">
-                {this.state.error.toString()}
-                {this.state.errorInfo?.componentStack}
-              </pre>
-            </details>
-          )}
+          {typeof window !== "undefined" &&
+            window.location?.hostname === "localhost" &&
+            this.state.error && (
+              <details className="mt-4 w-full max-w-md">
+                <summary className="cursor-pointer text-sm font-medium text-muted-foreground">
+                  Error Details (Development)
+                </summary>
+                <pre className="mt-2 overflow-auto rounded bg-muted p-2 text-xs text-muted-foreground">
+                  {this.state.error.toString()}
+                  {this.state.errorInfo?.componentStack}
+                </pre>
+              </details>
+            )}
         </div>
       );
     }
@@ -104,7 +119,6 @@ export function useErrorHandler() {
 
   React.useEffect(() => {
     if (error) {
-       
       throw error;
     }
   }, [error]);

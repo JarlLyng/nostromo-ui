@@ -29,7 +29,7 @@ describe("Alert", () => {
     render(
       <Alert>
         <p>Custom content</p>
-      </Alert>
+      </Alert>,
     );
     expect(screen.getByText("Custom content")).toBeInTheDocument();
   });
@@ -49,7 +49,9 @@ describe("Alert", () => {
     render(<Alert dismissible onDismiss={handleDismiss} />);
     const dismissButton = screen.getByLabelText("Dismiss alert");
     fireEvent.click(dismissButton);
-    await waitFor(() => expect(handleDismiss).toHaveBeenCalledTimes(1), { timeout: 5000 });
+    await waitFor(() => expect(handleDismiss).toHaveBeenCalledTimes(1), {
+      timeout: 5000,
+    });
   });
 
   it("hides alert when dismiss button is clicked", async () => {
@@ -57,7 +59,9 @@ describe("Alert", () => {
     const alert = screen.getByRole("alert");
     const dismissButton = screen.getByLabelText("Dismiss alert");
     fireEvent.click(dismissButton);
-    await waitFor(() => expect(alert).not.toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(alert).not.toBeInTheDocument(), {
+      timeout: 5000,
+    });
   });
 
   it("applies correct variant styling", () => {
@@ -124,7 +128,9 @@ describe("Alert", () => {
 
   it("does not render icon when icon is null", () => {
     render(<Alert icon={null} />);
-    expect(screen.getByRole("alert").querySelector("svg")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("alert").querySelector("svg"),
+    ).not.toBeInTheDocument();
   });
 
   it("forwards ref correctly", () => {
@@ -159,7 +165,9 @@ describe("AlertDescription", () => {
   });
 
   it("applies custom className", () => {
-    render(<AlertDescription className="custom-class">Description</AlertDescription>);
+    render(
+      <AlertDescription className="custom-class">Description</AlertDescription>,
+    );
     expect(screen.getByText("Description")).toHaveClass("custom-class");
   });
 
