@@ -117,6 +117,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/coverage-v8"
         update-types: ["version-update:semver-major"]
+      # @testing-library/jest-dom follows vitest's majors: 8 supports vitest 5
+      # only (peer `vitest >=5 <6`) and declares Node >=22. The library moved to
+      # 8 by hand; test-app stays on 7 with vitest 4. Dependabot's single npm
+      # entry cannot tell the two apart, so it offered both the major (#327).
+      - dependency-name: "@testing-library/jest-dom"
+        update-types: ["version-update:semver-major"]
       # Next and Nextra majors need a coordinated migration of the docs site, not
       # a dependency PR. These three moved here from the /docs entry when it was
       # removed; without them, deleting that entry would have quietly started
