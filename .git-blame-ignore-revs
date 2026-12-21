@@ -1,0 +1,11 @@
+# Commits that only reformat code. `git blame` skips them, so a line is
+# attributed to the change that last meant something.
+#
+# GitHub's blame view reads this file by itself. For blame on your own machine:
+#
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: format the repository with Prettier, and check it in CI (#329)
+# The squash merge also carries the CI check and two config lines; everything
+# else in it is `prettier --write .`.
+3e8b99979e59f0c6cd17628007009b3aaf1b00b9
