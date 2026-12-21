@@ -48,6 +48,8 @@
     "test:coverage": "turbo run test:coverage",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "type-check": "turbo run type-check",
     "clean": "turbo run clean",
     "clean:all": "turbo run clean && rm -rf node_modules && rm -rf packages/*/node_modules",
@@ -73,7 +75,7 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "scripts/**/*.{ts,tsx,js,jsx}": [
+    "{docs,e2e,scripts,test-app}/**/*.{ts,tsx,js,jsx,mjs,cjs}": [
       "prettier --write"
     ],
     "*.{json,md,mdx,css,scss,yaml,yml}": [
