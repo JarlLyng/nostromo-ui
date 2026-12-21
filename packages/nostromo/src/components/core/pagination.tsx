@@ -3,34 +3,33 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 import { CaretLeft, CaretRight, DotsThree } from "phosphor-react";
 
-const paginationVariants = cva(
-  "flex items-center justify-center space-x-1",
-  {
-    variants: {
-      variant: {
-        default: "",
-        compact: "space-x-0.5",
-      },
-      size: {
-        default: "h-9",
-        sm: "h-8",
-        lg: "h-10",
-      },
+const paginationVariants = cva("flex items-center justify-center space-x-1", {
+  variants: {
+    variant: {
+      default: "",
+      compact: "space-x-0.5",
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
+    size: {
+      default: "h-9",
+      sm: "h-8",
+      lg: "h-10",
     },
-  }
-);
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+});
 
 const paginationItemVariants = cva(
   "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        outline: "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
+        default:
+          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        outline:
+          "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
@@ -45,11 +44,12 @@ const paginationItemVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 export interface PaginationProps
-  extends React.HTMLAttributes<HTMLElement>,
+  extends
+    React.HTMLAttributes<HTMLElement>,
     VariantProps<typeof paginationVariants> {
   currentPage: number;
   totalPages: number;
@@ -75,7 +75,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       size,
       ...props
     },
-    ref
+    ref,
   ) => {
     const handlePageChange = (page: number) => {
       if (disabled || page < 1 || page > totalPages || page === currentPage) {
@@ -117,7 +117,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               <button
                 onClick={() => handlePageChange(1)}
                 disabled={disabled || currentPage === 1}
-                className={cn(paginationItemVariants({ variant: "outline", size }))}
+                className={cn(
+                  paginationItemVariants({ variant: "outline", size }),
+                )}
                 aria-label="Go to first page"
               >
                 <span className="sr-only">First</span>
@@ -132,7 +134,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={disabled || currentPage === 1}
-                className={cn(paginationItemVariants({ variant: "outline", size }))}
+                className={cn(
+                  paginationItemVariants({ variant: "outline", size }),
+                )}
                 aria-label="Go to previous page"
               >
                 <span className="sr-only">Previous</span>
@@ -160,7 +164,8 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                     variant: page === currentPage ? "default" : "outline",
                     size,
                   }),
-                  page === currentPage && "bg-primary text-primary-foreground hover:bg-primary/90"
+                  page === currentPage &&
+                    "bg-primary text-primary-foreground hover:bg-primary/90",
                 )}
                 aria-label={`Go to page ${page}`}
                 aria-current={page === currentPage ? "page" : undefined}
@@ -184,7 +189,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={disabled || currentPage === totalPages}
-                className={cn(paginationItemVariants({ variant: "outline", size }))}
+                className={cn(
+                  paginationItemVariants({ variant: "outline", size }),
+                )}
                 aria-label="Go to next page"
               >
                 <span className="sr-only">Next</span>
@@ -198,7 +205,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               <button
                 onClick={() => handlePageChange(totalPages)}
                 disabled={disabled || currentPage === totalPages}
-                className={cn(paginationItemVariants({ variant: "outline", size }))}
+                className={cn(
+                  paginationItemVariants({ variant: "outline", size }),
+                )}
                 aria-label="Go to last page"
               >
                 <span className="sr-only">Last</span>
@@ -210,7 +219,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         </ul>
       </nav>
     );
-  }
+  },
 );
 Pagination.displayName = "Pagination";
 
@@ -248,7 +257,7 @@ const PaginationLink = React.forwardRef<
         size: "default",
       }),
       isActive && "bg-primary text-primary-foreground hover:bg-primary/90",
-      className
+      className,
     )}
     aria-current={isActive ? "page" : undefined}
     {...props}
@@ -262,7 +271,10 @@ const PaginationPrevious = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <button
     ref={ref}
-    className={cn(paginationItemVariants({ variant: "outline", size: "default" }), className)}
+    className={cn(
+      paginationItemVariants({ variant: "outline", size: "default" }),
+      className,
+    )}
     aria-label="Go to previous page"
     {...props}
   >
@@ -278,7 +290,10 @@ const PaginationNext = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <button
     ref={ref}
-    className={cn(paginationItemVariants({ variant: "outline", size: "default" }), className)}
+    className={cn(
+      paginationItemVariants({ variant: "outline", size: "default" }),
+      className,
+    )}
     aria-label="Go to next page"
     {...props}
   >

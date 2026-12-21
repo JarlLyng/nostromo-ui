@@ -1,32 +1,33 @@
-import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../../lib/utils';
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "../../lib/utils";
 
 const errorMessageVariants = cva(
-  'text-sm flex items-center gap-2 transition-all duration-200',
+  "text-sm flex items-center gap-2 transition-all duration-200",
   {
     variants: {
       variant: {
-        default: 'text-destructive',
-        inline: 'text-destructive text-xs',
-        subtle: 'text-destructive/80',
-        strong: 'text-destructive font-semibold',
+        default: "text-destructive",
+        inline: "text-destructive text-xs",
+        subtle: "text-destructive/80",
+        strong: "text-destructive font-semibold",
       },
       size: {
-        sm: 'text-xs',
-        default: 'text-sm',
-        lg: 'text-base',
+        sm: "text-xs",
+        default: "text-sm",
+        lg: "text-base",
       },
     },
     defaultVariants: {
-      variant: 'default',
-      size: 'default',
+      variant: "default",
+      size: "default",
     },
-  }
+  },
 );
 
 export interface ErrorMessageProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof errorMessageVariants> {}
 
 const ErrorMessage = React.forwardRef<HTMLDivElement, ErrorMessageProps>(
@@ -40,8 +41,8 @@ const ErrorMessage = React.forwardRef<HTMLDivElement, ErrorMessageProps>(
     >
       {children}
     </div>
-  )
+  ),
 );
-ErrorMessage.displayName = 'ErrorMessage';
+ErrorMessage.displayName = "ErrorMessage";
 
 export { ErrorMessage, errorMessageVariants };

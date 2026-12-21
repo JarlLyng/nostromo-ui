@@ -25,9 +25,7 @@ describe("consumer app", () => {
 
   it("renders components from per-component entry points", () => {
     render(<App />);
-    expect(
-      screen.getByRole("button", { name: "Primary" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Primary" })).toBeInTheDocument();
     expect(screen.getByText("Smoke test")).toBeInTheDocument();
   });
 

@@ -12,20 +12,24 @@ describe("Switch Accessibility", () => {
   });
 
   it("should not have any axe violations in checked state", async () => {
-    const { container } = render(<Switch label="Enable notifications" defaultChecked />);
+    const { container } = render(
+      <Switch label="Enable notifications" defaultChecked />,
+    );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
   });
 
   it("should not have any axe violations in disabled state", async () => {
-    const { container } = render(<Switch label="Enable notifications" disabled />);
+    const { container } = render(
+      <Switch label="Enable notifications" disabled />,
+    );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
   });
 
   it("should not have any axe violations in error state", async () => {
     const { container } = render(
-      <Switch label="Enable notifications" error helperText="Required" />
+      <Switch label="Enable notifications" error helperText="Required" />,
     );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
@@ -45,11 +49,15 @@ describe("Switch Accessibility", () => {
   });
 
   it("should link error text via aria-describedby when in error state", async () => {
-    render(<Switch label="Enable notifications" error helperText="Error message" />);
+    render(
+      <Switch label="Enable notifications" error helperText="Error message" />,
+    );
     const switchElement = screen.getByRole("switch");
     const errorMessage = screen.getByText("Error message");
     expect(switchElement).toHaveAttribute("aria-describedby");
-    expect(switchElement.getAttribute("aria-describedby")).toContain(errorMessage.id);
+    expect(switchElement.getAttribute("aria-describedby")).toContain(
+      errorMessage.id,
+    );
   });
 
   it("should have aria-required when required prop is true", async () => {
@@ -79,12 +87,14 @@ describe("Switch Accessibility", () => {
 
   it("should support keyboard activation", async () => {
     const handleChange = vi.fn();
-    render(<Switch label="Enable notifications" onCheckedChange={handleChange} />);
+    render(
+      <Switch label="Enable notifications" onCheckedChange={handleChange} />,
+    );
     const switchElement = screen.getByRole("switch");
-    
+
     // Simulate click event (Radix UI Switch handles keyboard through click)
     fireEvent.click(switchElement);
-    
+
     expect(handleChange).toHaveBeenCalledWith(true);
   });
 

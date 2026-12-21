@@ -12,7 +12,9 @@ describe("Textarea Accessibility", () => {
   });
 
   it("should not have any axe violations with placeholder", async () => {
-    const { container } = render(<Textarea label="Message" placeholder="Enter your message" />);
+    const { container } = render(
+      <Textarea label="Message" placeholder="Enter your message" />,
+    );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
   });
@@ -25,7 +27,7 @@ describe("Textarea Accessibility", () => {
 
   it("should not have any axe violations in error state", async () => {
     const { container } = render(
-      <Textarea label="Message" error helperText="Required" />
+      <Textarea label="Message" error helperText="Required" />,
     );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
@@ -49,7 +51,9 @@ describe("Textarea Accessibility", () => {
     const textarea = screen.getByRole("textbox");
     const errorMessage = screen.getByText("Error message");
     expect(textarea).toHaveAttribute("aria-describedby");
-    expect(textarea.getAttribute("aria-describedby")).toContain(errorMessage.id);
+    expect(textarea.getAttribute("aria-describedby")).toContain(
+      errorMessage.id,
+    );
   });
 
   it("should have aria-required when required prop is true", async () => {
@@ -80,11 +84,11 @@ describe("Textarea Accessibility", () => {
   it("should support keyboard navigation", async () => {
     render(<Textarea label="Message" />);
     const textarea = screen.getByRole("textbox");
-    
+
     // Tab to focus
     textarea.focus();
     expect(textarea).toHaveFocus();
-    
+
     // Type text
     fireEvent.change(textarea, { target: { value: "Test input" } });
     expect(textarea).toHaveValue("Test input");
@@ -99,7 +103,7 @@ describe("Textarea Accessibility", () => {
   it("should support multiline text input", async () => {
     render(<Textarea label="Message" />);
     const textarea = screen.getByRole("textbox");
-    
+
     const multilineText = "Line 1\nLine 2\nLine 3";
     fireEvent.change(textarea, { target: { value: multilineText } });
     expect(textarea).toHaveValue(multilineText);
@@ -109,7 +113,7 @@ describe("Textarea Accessibility", () => {
     render(<Textarea label="Message" id="message-textarea" />);
     const textarea = screen.getByRole("textbox");
     const label = screen.getByText("Message");
-    
+
     expect(textarea).toHaveAttribute("id", "message-textarea");
     expect(label).toHaveAttribute("for", "message-textarea");
   });

@@ -11,86 +11,76 @@ describe("RadioGroup Accessibility", () => {
       <RadioGroup label="Choose an option">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
   it("should not have accessibility violations with error state", async () => {
     const { container } = render(
-      <RadioGroup 
-        label="Choose an option" 
-        error 
-        helperText="This field is required" 
+      <RadioGroup
+        label="Choose an option"
+        error
+        helperText="This field is required"
       >
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
   it("should not have accessibility violations when disabled", async () => {
     const { container } = render(
-      <RadioGroup 
-        label="Disabled radio group" 
-        disabled 
-      >
+      <RadioGroup label="Disabled radio group" disabled>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
   it("should not have accessibility violations with helper text", async () => {
     const { container } = render(
-      <RadioGroup 
-        label="Choose an option" 
-        helperText="Select one option from the list" 
+      <RadioGroup
+        label="Choose an option"
+        helperText="Select one option from the list"
       >
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
   it("should not have accessibility violations when required", async () => {
     const { container } = render(
-      <RadioGroup 
-        label="Required selection" 
-        required 
-      >
+      <RadioGroup label="Required selection" required>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
   it("should have proper ARIA attributes", () => {
     render(
-      <RadioGroup 
-        label="Choose an option" 
-        error 
-        helperText="Error message" 
-      >
+      <RadioGroup label="Choose an option" error helperText="Error message">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     expect(radioGroup).toHaveAttribute("aria-invalid", "true");
     expect(radioGroup).toHaveAttribute("aria-describedby");
@@ -102,12 +92,12 @@ describe("RadioGroup Accessibility", () => {
       <RadioGroup label="Choose an option">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     const label = screen.getByText("Choose an option");
-    
+
     expect(radioGroup).toHaveAttribute("aria-labelledby");
     expect(label).toHaveAttribute("id");
   });
@@ -117,11 +107,11 @@ describe("RadioGroup Accessibility", () => {
       <RadioGroup label="Choose an option">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       radio.focus();
       expect(radio).toHaveFocus();
     });
@@ -132,11 +122,11 @@ describe("RadioGroup Accessibility", () => {
       <RadioGroup label="Disabled radio group" disabled>
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioItems = screen.getAllByRole("radio");
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       expect(radio).toBeDisabled();
     });
   });
@@ -147,17 +137,17 @@ describe("RadioGroup Accessibility", () => {
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
         <RadioItem value="option3" label="Option 3" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioItems = screen.getAllByRole("radio");
-    
+
     // First radio should be focusable
     radioItems[0].focus();
     expect(radioItems[0]).toHaveFocus();
-    
+
     // All radios should be focusable
-    radioItems.forEach(radio => {
+    radioItems.forEach((radio) => {
       radio.focus();
       expect(radio).toHaveFocus();
     });
@@ -168,17 +158,17 @@ describe("RadioGroup Accessibility", () => {
       <RadioGroup label="Choose an option">
         <RadioItem value="option1" label="Option 1" />
         <RadioItem value="option2" label="Option 2" />
-      </RadioGroup>
+      </RadioGroup>,
     );
-    
+
     const radioGroup = screen.getByRole("radiogroup");
     const radioItems = screen.getAllByRole("radio");
-    
+
     expect(radioGroup).toBeInTheDocument();
     expect(radioItems).toHaveLength(2);
-    
+
     // All radio items should have the same name attribute
-    const names = radioItems.map(radio => radio.getAttribute("name"));
-    expect(names.every(name => name === names[0])).toBe(true);
+    const names = radioItems.map((radio) => radio.getAttribute("name"));
+    expect(names.every((name) => name === names[0])).toBe(true);
   });
 });

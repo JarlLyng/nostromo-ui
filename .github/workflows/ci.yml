@@ -49,6 +49,13 @@ jobs:
       - name: Run linter
         run: pnpm lint
 
+      # Prettier with its defaults, over every file except those in
+      # .prettierignore and .gitignore. The pre-commit hook formats what a
+      # commit touches, but Dependabot does not run it, and it used to skip
+      # TypeScript outside packages/ and scripts/, so 98 files had drifted.
+      - name: Check formatting
+        run: pnpm format:check
+
       # Catches a package becoming both a pnpm.overrides pin and a direct
       # dependency, which Dependabot cannot update without breaking the lockfile.
       # In the lint job because it reads two config files and needs no build.

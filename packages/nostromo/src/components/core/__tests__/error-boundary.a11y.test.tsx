@@ -1,8 +1,8 @@
-import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
-import { vi, beforeEach, afterEach } from 'vitest';
-import { ErrorBoundary } from '../error-boundary';
+import React from "react";
+import { render, screen, cleanup } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
+import { vi, beforeEach, afterEach } from "vitest";
+import { ErrorBoundary } from "../error-boundary";
 
 // Extend Jest matchers
 expect.extend(toHaveNoViolations);
@@ -27,111 +27,107 @@ afterEach(() => {
 const ThrowError = ({ shouldThrow }: { shouldThrow: boolean }) => {
   // Use useState to track if error has been thrown (avoids refs during render rule)
   const [hasThrown, setHasThrown] = React.useState(false);
-  
+
   if (shouldThrow && !hasThrown) {
     // Use setTimeout to avoid setState during render
     setTimeout(() => setHasThrown(true), 0);
-    throw new Error('Test error');
+    throw new Error("Test error");
   }
   return <div>No error</div>;
 };
 
-describe('ErrorBoundary Accessibility', () => {
-  it('should not have accessibility violations when no error occurs', async () => {
+describe("ErrorBoundary Accessibility", () => {
+  it("should not have accessibility violations when no error occurs", async () => {
     const { container } = render(
       <ErrorBoundary>
         <ThrowError shouldThrow={false} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should not have accessibility violations when error occurs', async () => {
+  it("should not have accessibility violations when error occurs", async () => {
     const { container } = render(
       <ErrorBoundary>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should have proper ARIA attributes for error state', () => {
+  it("should have proper ARIA attributes for error state", () => {
     render(
       <ErrorBoundary>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
+
     // Check if error boundary renders error UI
     // This depends on the ErrorBoundary implementation
-    const errorElement = screen.queryByRole('alert');
+    const errorElement = screen.queryByRole("alert");
     if (errorElement) {
       expect(errorElement).toBeInTheDocument();
     }
   });
 
-  it('should have proper contrast for error messages', async () => {
+  it("should have proper contrast for error messages", async () => {
     const { container } = render(
       <ErrorBoundary>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should be accessible with custom error UI', async () => {
+  it("should be accessible with custom error UI", async () => {
     const CustomErrorUI = ({ error }: { error: Error }) => (
       <div role="alert" aria-live="assertive">
         <h2>Something went wrong</h2>
         <p>Error: {error.message}</p>
-        <button onClick={() => window.location.reload()}>
-          Reload page
-        </button>
+        <button onClick={() => window.location.reload()}>Reload page</button>
       </div>
     );
-    
+
     const { container } = render(
       <ErrorBoundary fallback={CustomErrorUI}>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should support keyboard navigation in error UI', () => {
+  it("should support keyboard navigation in error UI", () => {
     const CustomErrorUI = ({ error }: { error: Error }) => (
       <div role="alert">
         <h2>Something went wrong</h2>
         <p>Error: {error.message}</p>
-        <button onClick={() => window.location.reload()}>
-          Reload page
-        </button>
+        <button onClick={() => window.location.reload()}>Reload page</button>
         <a href="/support">Get help</a>
       </div>
     );
-    
+
     render(
       <ErrorBoundary fallback={CustomErrorUI}>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
-    const button = screen.getByRole('button');
-    const link = screen.getByRole('link');
-    
+
+    const button = screen.getByRole("button");
+    const link = screen.getByRole("link");
+
     expect(button).toBeInTheDocument();
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute('href', '/support');
+    expect(link).toHaveAttribute("href", "/support");
   });
 
-  it('should handle multiple error boundaries', async () => {
+  it("should handle multiple error boundaries", async () => {
     const { container } = render(
       <div>
         <ErrorBoundary>
@@ -140,30 +136,30 @@ describe('ErrorBoundary Accessibility', () => {
         <ErrorBoundary>
           <ThrowError shouldThrow={true} />
         </ErrorBoundary>
-      </div>
+      </div>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should be accessible with nested error boundaries', async () => {
+  it("should be accessible with nested error boundaries", async () => {
     const { container } = render(
       <ErrorBoundary>
         <ErrorBoundary>
           <ThrowError shouldThrow={true} />
         </ErrorBoundary>
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
+
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should support custom ARIA attributes', () => {
+  it("should support custom ARIA attributes", () => {
     const CustomErrorUI = ({ error }: { error: Error }) => (
-      <div 
-        role="alert" 
+      <div
+        role="alert"
         aria-live="assertive"
         aria-label="Error occurred"
         aria-describedby="error-description"
@@ -172,42 +168,51 @@ describe('ErrorBoundary Accessibility', () => {
         <p>Error: {error.message}</p>
       </div>
     );
-    
+
     render(
       <ErrorBoundary fallback={CustomErrorUI}>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
-    const alert = screen.getByRole('alert');
-    expect(alert).toHaveAttribute('aria-live', 'assertive');
-    expect(alert).toHaveAttribute('aria-label', 'Error occurred');
-    expect(alert).toHaveAttribute('aria-describedby', 'error-description');
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveAttribute("aria-live", "assertive");
+    expect(alert).toHaveAttribute("aria-label", "Error occurred");
+    expect(alert).toHaveAttribute("aria-describedby", "error-description");
   });
 
-  it('should handle recovery actions accessibly', () => {
-    const CustomErrorUI = ({ error, resetError }: { error: Error; resetError: () => void }) => (
+  it("should handle recovery actions accessibly", () => {
+    const CustomErrorUI = ({
+      error,
+      resetError,
+    }: {
+      error: Error;
+      resetError: () => void;
+    }) => (
       <div role="alert">
         <h2>Something went wrong</h2>
         <p>Error: {error.message}</p>
         <button onClick={resetError} aria-label="Retry operation">
           Try again
         </button>
-        <button onClick={() => window.location.reload()} aria-label="Reload page">
+        <button
+          onClick={() => window.location.reload()}
+          aria-label="Reload page"
+        >
           Reload page
         </button>
       </div>
     );
-    
+
     render(
       <ErrorBoundary fallback={CustomErrorUI}>
         <ThrowError shouldThrow={true} />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
-    
-    const retryButton = screen.getByLabelText('Retry operation');
-    const reloadButton = screen.getByLabelText('Reload page');
-    
+
+    const retryButton = screen.getByLabelText("Retry operation");
+    const reloadButton = screen.getByLabelText("Reload page");
+
     expect(retryButton).toBeInTheDocument();
     expect(reloadButton).toBeInTheDocument();
   });

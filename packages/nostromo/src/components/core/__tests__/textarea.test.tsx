@@ -23,12 +23,16 @@ describe("Textarea", () => {
     render(<Textarea error helperText="This is an error" />);
     const textarea = screen.getByRole("textbox");
     expect(textarea).toHaveAttribute("aria-invalid", "true");
-    expect(screen.getByText("This is an error")).toHaveClass("text-destructive");
+    expect(screen.getByText("This is an error")).toHaveClass(
+      "text-destructive",
+    );
   });
 
   it("renders with placeholder", () => {
     render(<Textarea placeholder="Enter your message" />);
-    expect(screen.getByPlaceholderText("Enter your message")).toBeInTheDocument();
+    expect(
+      screen.getByPlaceholderText("Enter your message"),
+    ).toBeInTheDocument();
   });
 
   it("renders with default value", () => {
@@ -46,7 +50,9 @@ describe("Textarea", () => {
     render(<Textarea onChange={handleChange} />);
     const textarea = screen.getByRole("textbox");
     fireEvent.change(textarea, { target: { value: "New text" } });
-    await waitFor(() => expect(handleChange).toHaveBeenCalledTimes(1), { timeout: 5000 });
+    await waitFor(() => expect(handleChange).toHaveBeenCalledTimes(1), {
+      timeout: 5000,
+    });
   });
 
   it("calls onInput when text is typed", async () => {
@@ -54,7 +60,9 @@ describe("Textarea", () => {
     render(<Textarea onInput={handleInput} />);
     const textarea = screen.getByRole("textbox");
     fireEvent.input(textarea, { target: { value: "Typed text" } });
-    await waitFor(() => expect(handleInput).toHaveBeenCalledTimes(1), { timeout: 5000 });
+    await waitFor(() => expect(handleInput).toHaveBeenCalledTimes(1), {
+      timeout: 5000,
+    });
   });
 
   it("renders as disabled", () => {
@@ -126,7 +134,9 @@ describe("Textarea", () => {
   });
 
   it("handles controlled state correctly", () => {
-    const { rerender } = render(<Textarea value="Initial" onChange={vi.fn()} />);
+    const { rerender } = render(
+      <Textarea value="Initial" onChange={vi.fn()} />,
+    );
     expect(screen.getByDisplayValue("Initial")).toBeInTheDocument();
 
     rerender(<Textarea value="Updated" onChange={vi.fn()} />);

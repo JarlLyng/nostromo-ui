@@ -83,7 +83,9 @@ export function App() {
         <p className="bg-accent text-accent-foreground">accent</p>
         <p className="bg-card text-card-foreground">card</p>
         <p className="bg-popover text-popover-foreground">popover</p>
-        <p className="bg-destructive text-destructive-foreground">destructive</p>
+        <p className="bg-destructive text-destructive-foreground">
+          destructive
+        </p>
         <p className="bg-success text-success-foreground">success</p>
         <p className="bg-warning text-warning-foreground">warning</p>
         <p className="bg-error text-error-foreground">error</p>

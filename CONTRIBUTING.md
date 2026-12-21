@@ -82,6 +82,9 @@ pnpm test
 # Run linting
 pnpm lint
 
+# Check formatting (pnpm format fixes it)
+pnpm format:check
+
 # Run type checking
 pnpm type-check
 
@@ -119,6 +122,12 @@ See [WORKFLOW.md](docs/guides/WORKFLOW.md#issue-management) for detailed issue m
 - **Strict mode**: Always use strict TypeScript
 - **No any**: Avoid `any` types
 - **Proper typing**: Define types for all props and functions
+
+### Formatting
+
+Prettier formats every file with its default settings. The pre-commit hook
+formats what you commit, and CI fails when a file is not formatted. Run
+`pnpm format` to fix it.
 
 ### React Components
 

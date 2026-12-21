@@ -42,11 +42,19 @@ describe("Separator Accessibility", () => {
   });
 
   it("should have proper aria-orientation", () => {
-    const { rerender } = render(<Separator orientation="horizontal" decorative={false} />);
-    expect(screen.getByRole("separator")).toHaveAttribute("aria-orientation", "horizontal");
+    const { rerender } = render(
+      <Separator orientation="horizontal" decorative={false} />,
+    );
+    expect(screen.getByRole("separator")).toHaveAttribute(
+      "aria-orientation",
+      "horizontal",
+    );
 
     rerender(<Separator orientation="vertical" decorative={false} />);
-    expect(screen.getByRole("separator")).toHaveAttribute("aria-orientation", "vertical");
+    expect(screen.getByRole("separator")).toHaveAttribute(
+      "aria-orientation",
+      "vertical",
+    );
   });
 
   it("should be properly styled for visual separation", () => {
@@ -108,7 +116,7 @@ describe("Separator Accessibility", () => {
         <div>Content above</div>
         <Separator />
         <div>Content below</div>
-      </div>
+      </div>,
     );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);
@@ -120,7 +128,7 @@ describe("Separator Accessibility", () => {
         <Separator orientation="horizontal" />
         <Separator orientation="vertical" />
         <Separator decorative={false} />
-      </div>
+      </div>,
     );
     const results = await axe(container);
     expect(results.violations).toHaveLength(0);

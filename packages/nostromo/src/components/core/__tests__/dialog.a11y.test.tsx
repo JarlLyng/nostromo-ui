@@ -1,12 +1,18 @@
-import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../dialog';
+import { describe, it, expect } from "vitest";
+import { render } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "../dialog";
 
 expect.extend(toHaveNoViolations);
 
-describe('Dialog Accessibility', () => {
-  it('should not have accessibility violations when closed', async () => {
+describe("Dialog Accessibility", () => {
+  it("should not have accessibility violations when closed", async () => {
     const { container } = render(
       <Dialog open={false} onOpenChange={() => {}}>
         <DialogContent>
@@ -15,13 +21,13 @@ describe('Dialog Accessibility', () => {
             <DialogDescription>Test description</DialogDescription>
           </DialogHeader>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should not have accessibility violations when open', async () => {
+  it("should not have accessibility violations when open", async () => {
     const { container } = render(
       <Dialog open={true} onOpenChange={() => {}}>
         <DialogContent>
@@ -30,20 +36,21 @@ describe('Dialog Accessibility', () => {
             <DialogDescription>Test description</DialogDescription>
           </DialogHeader>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should not have accessibility violations with custom content', async () => {
+  it("should not have accessibility violations with custom content", async () => {
     const { container } = render(
       <Dialog open={true} onOpenChange={() => {}}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Accessible Dialog</DialogTitle>
             <DialogDescription>
-              This dialog contains accessible content with proper ARIA attributes.
+              This dialog contains accessible content with proper ARIA
+              attributes.
             </DialogDescription>
           </DialogHeader>
           <div>
@@ -52,19 +59,21 @@ describe('Dialog Accessibility', () => {
             <button type="button">Action Button</button>
           </div>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should not have accessibility violations with form elements', async () => {
+  it("should not have accessibility violations with form elements", async () => {
     const { container } = render(
       <Dialog open={true} onOpenChange={() => {}}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Form Dialog</DialogTitle>
-            <DialogDescription>Please fill out the form below.</DialogDescription>
+            <DialogDescription>
+              Please fill out the form below.
+            </DialogDescription>
           </DialogHeader>
           <form>
             <div>
@@ -85,14 +94,20 @@ describe('Dialog Accessibility', () => {
             </div>
           </form>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 
-  it('should not have accessibility violations with custom fallback', async () => {
-    const CustomFallback = ({ error, resetError }: { error?: Error; resetError: () => void }) => (
+  it("should not have accessibility violations with custom fallback", async () => {
+    const CustomFallback = ({
+      error,
+      resetError,
+    }: {
+      error?: Error;
+      resetError: () => void;
+    }) => (
       <div role="alert" aria-live="polite">
         <h2>Custom Error</h2>
         <p>An error occurred: {error?.message}</p>
@@ -107,11 +122,16 @@ describe('Dialog Accessibility', () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Dialog with Custom Fallback</DialogTitle>
-            <DialogDescription>This dialog has a custom error fallback.</DialogDescription>
+            <DialogDescription>
+              This dialog has a custom error fallback.
+            </DialogDescription>
           </DialogHeader>
-          <CustomFallback error={new Error('Test error')} resetError={() => {}} />
+          <CustomFallback
+            error={new Error("Test error")}
+            resetError={() => {}}
+          />
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

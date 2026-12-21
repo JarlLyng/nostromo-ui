@@ -24,27 +24,37 @@ describe("Pagination", () => {
 
   it("highlights current page", () => {
     render(<Pagination {...defaultProps} currentPage={3} />);
-    const currentPageButton = screen.getByRole("button", { name: "Go to page 3" });
+    const currentPageButton = screen.getByRole("button", {
+      name: "Go to page 3",
+    });
     expect(currentPageButton).toHaveAttribute("aria-current", "page");
   });
 
   it("calls onPageChange when page is clicked", () => {
     const onPageChange = vi.fn();
     render(<Pagination {...defaultProps} onPageChange={onPageChange} />);
-    
+
     const pageButton = screen.getByRole("button", { name: "Go to page 2" });
     fireEvent.click(pageButton);
-    
+
     expect(onPageChange).toHaveBeenCalledWith(2);
   });
 
   it("does not call onPageChange for current page", () => {
     const onPageChange = vi.fn();
-    render(<Pagination {...defaultProps} currentPage={2} onPageChange={onPageChange} />);
-    
-    const currentPageButton = screen.getByRole("button", { name: "Go to page 2" });
+    render(
+      <Pagination
+        {...defaultProps}
+        currentPage={2}
+        onPageChange={onPageChange}
+      />,
+    );
+
+    const currentPageButton = screen.getByRole("button", {
+      name: "Go to page 2",
+    });
     fireEvent.click(currentPageButton);
-    
+
     expect(onPageChange).not.toHaveBeenCalled();
   });
 
@@ -73,7 +83,9 @@ describe("Pagination", () => {
   });
 
   it("shows ellipsis when needed", () => {
-    render(<Pagination {...defaultProps} currentPage={5} maxVisiblePages={3} />);
+    render(
+      <Pagination {...defaultProps} currentPage={5} maxVisiblePages={3} />,
+    );
     // Check for ellipsis elements by their sr-only text
     const ellipsisElements = screen.getAllByText(/More pages/);
     expect(ellipsisElements.length).toBeGreaterThan(0);
@@ -82,16 +94,20 @@ describe("Pagination", () => {
   it("handles disabled state", () => {
     render(<Pagination {...defaultProps} disabled />);
     const pageButtons = screen.getAllByRole("button", { name: /Go to page/ });
-    pageButtons.forEach(button => {
+    pageButtons.forEach((button) => {
       expect(button).toBeDisabled();
     });
   });
 
   it("handles edge case with currentPage at start", () => {
-    render(<Pagination {...defaultProps} currentPage={1} maxVisiblePages={3} />);
+    render(
+      <Pagination {...defaultProps} currentPage={1} maxVisiblePages={3} />,
+    );
     const pageButtons = screen.getAllByRole("button", { name: /Go to page/ });
     expect(pageButtons).toHaveLength(3);
-    expect(screen.getByRole("button", { name: "Go to page 1" })).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.getByRole("button", { name: "Go to page 1" }),
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it("renders with compact variant", () => {
@@ -118,28 +134,41 @@ describe("Pagination", () => {
   });
 
   it("handles edge case with currentPage at end", () => {
-    render(<Pagination {...defaultProps} currentPage={10} maxVisiblePages={3} />);
+    render(
+      <Pagination {...defaultProps} currentPage={10} maxVisiblePages={3} />,
+    );
     const pageButtons = screen.getAllByRole("button", { name: /Go to page/ });
     expect(pageButtons).toHaveLength(3);
-    expect(screen.getByRole("button", { name: "Go to page 10" })).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.getByRole("button", { name: "Go to page 10" }),
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it("calls onPageChange with correct page for navigation buttons", () => {
     const onPageChange = vi.fn();
-    render(<Pagination {...defaultProps} currentPage={5} onPageChange={onPageChange} showPrevNext />);
-    
+    render(
+      <Pagination
+        {...defaultProps}
+        currentPage={5}
+        onPageChange={onPageChange}
+        showPrevNext
+      />,
+    );
+
     const prevButton = screen.getByLabelText("Go to previous page");
     const nextButton = screen.getByLabelText("Go to next page");
-    
+
     fireEvent.click(prevButton);
     expect(onPageChange).toHaveBeenCalledWith(4);
-    
+
     fireEvent.click(nextButton);
     expect(onPageChange).toHaveBeenCalledWith(6);
   });
 
   it("renders with custom className", () => {
     render(<Pagination {...defaultProps} className="custom-pagination" />);
-    expect(screen.getByLabelText("Pagination")).toHaveClass("custom-pagination");
+    expect(screen.getByLabelText("Pagination")).toHaveClass(
+      "custom-pagination",
+    );
   });
 });
