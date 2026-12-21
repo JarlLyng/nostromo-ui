@@ -129,6 +129,10 @@ Prettier formats every file with its default settings. The pre-commit hook
 formats what you commit, and CI fails when a file is not formatted. Run
 `pnpm format` to fix it.
 
+Commits that only reformat are listed in `.git-blame-ignore-revs`. GitHub's
+blame view skips them; for `git blame` locally, run
+`git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
+
 ### React Components
 
 ```tsx
