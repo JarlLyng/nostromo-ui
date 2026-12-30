@@ -4,9 +4,8 @@
   "description": "Nostromo UI Documentation",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build --webpack && pnpm run postbuild",
-    "start": "next start",
     "postbuild": "pagefind --site out --output-subdir _pagefind",
     "test": "vitest run",
     "test:run": "vitest run",

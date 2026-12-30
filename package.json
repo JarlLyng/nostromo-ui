@@ -55,7 +55,6 @@
     "clean:all": "turbo run clean && rm -rf node_modules && rm -rf packages/*/node_modules",
     "docs:dev": "pnpm --filter nostromo-ui-docs dev",
     "docs:build": "pnpm --filter nostromo-ui-docs build",
-    "docs:serve": "pnpm --filter nostromo-ui-docs start",
     "analyze": "ANALYZE=true turbo run build",
     "audit:contrast": "tsx scripts/audit-contrast.ts",
     "validate:theme-contrasts": "tsx scripts/validate-theme-contrasts.ts",
