@@ -39,6 +39,10 @@ export default withNextra({
   images: { unoptimized: true },
   output: "export",
   trailingSlash: true,
+  // next dev writes its own docs/AGENTS.md unless both of these are off. The
+  // repository keeps one AGENTS.md, at the root.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   assetPrefix: basePath,
   basePath: basePath,
   // No react/react-dom resolve.alias. It used to pin one copy of React for the
