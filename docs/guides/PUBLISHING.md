@@ -32,9 +32,10 @@ Fine-grained tokens**, scoped to this repository only, with:
 | Pull requests | Read and write |
 | Workflows     | Read and write |
 
-Then add it as the repository secret `RELEASE_PAT`. `publish.yml` falls back to
-`GITHUB_TOKEN` when the secret is absent, so the workflow still runs without it -
-it just cannot produce a mergeable release PR.
+Then add it as the repository secret `RELEASE_PAT`. Without it, `publish.yml`
+falls back to `GITHUB_TOKEN`, and a run that has to open the release PR fails at
+that step: the repository does not let Actions' own token create pull requests,
+and a PR opened with it could never get a CI run anyway.
 
 Fine-grained tokens expire. The workflow checks out the repository with
 `RELEASE_PAT` too, so an expired token fails the run at its first step,
@@ -163,10 +164,13 @@ Two things that make this stall rather than fail loudly:
 - The release PR must be authored by `RELEASE_PAT`, not `GITHUB_TOKEN`, or it
   never gets a CI run and can never satisfy `main`'s required checks. See
   [Why RELEASE_PAT is required](#why-release_pat-is-required).
-- GitHub has to be allowed to open PRs at all: **Settings → Actions → General →
-  Workflow permissions → "Allow GitHub Actions to create and approve pull
-  requests"**. Without it the run dies after the branch has already been pushed,
-  complaining that Actions is not permitted to create pull requests.
+- **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions
+  to create and approve pull requests"** is off, on purpose. It governs only
+  `GITHUB_TOKEN`; `RELEASE_PAT` acts as a user and is not affected. If the run
+  dies after pushing the branch, complaining that Actions is not permitted to
+  create pull requests, it fell back to `GITHUB_TOKEN` because the secret is
+  missing. Add the secret; turning the setting on would only produce a PR that
+  never gets CI.
 
 ### Manual Publishing
 
@@ -236,9 +240,9 @@ them without failing.
   has expired or been revoked. See
   [Why RELEASE_PAT is required](#why-release_pat-is-required) for the fix
 - Check the run log. If it ends by complaining that Actions is not permitted to
-  create pull requests, the branch was pushed but the PR was not. Enable the
-  setting under Settings → Actions → General, or open the PR by hand from the
-  `changeset-release/main` branch
+  create pull requests, the branch was pushed but the PR was not, because the
+  run had no `RELEASE_PAT` and fell back to `GITHUB_TOKEN`. Add the secret and
+  re-run, or open the PR by hand from the `changeset-release/main` branch
 - If the workflow did not run at all, the push probably did not touch any of its
   trigger paths. `gh workflow run publish.yml` dispatches it manually
 

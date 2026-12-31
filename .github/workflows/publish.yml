@@ -37,7 +37,9 @@ jobs:
           fetch-depth: 0
           # RELEASE_PAT so the release PR is authored by a real user and
           # therefore triggers CI - see the changesets step below. Falls back to
-          # GITHUB_TOKEN so the workflow still runs if the secret is absent.
+          # GITHUB_TOKEN if the secret is absent, but a run that has to open the
+          # release PR then fails: the repository does not let that token create
+          # pull requests.
           token: ${{ secrets.RELEASE_PAT || secrets.GITHUB_TOKEN }}
 
       # Deliberately no `registry-url`. With it, setup-node writes an .npmrc
